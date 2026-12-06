@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마취 약물 제어를 위한 환자 시뮬레이션과 강화학습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root { color-scheme: light; font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", Arial, sans-serif; color: #161616; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; word-break: keep-all; }
+main { max-width: 1120px; margin: auto; padding: 0 clamp(22px, 6vw, 72px) 64px; }
+.hero { text-align: center; padding: clamp(64px, 10vw, 124px) 0 clamp(50px, 6vw, 84px); }
+h1 { max-width: 900px; margin: 0 auto; font-size: clamp(33px, 5.4vw, 66px); line-height: 1.12; letter-spacing: -.048em; font-weight: 700; text-wrap: balance; }
+.authors, .resources { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.authors { gap: 8px 24px; margin-top: 24px; font-size: clamp(16px, 2vw, 20px); }
+a { color: inherit; text-decoration-color: #aaa; text-underline-offset: .25em; }
+a:hover { text-decoration-color: #111; }
+a:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+.resources { gap: 8px; margin-top: 30px; }
+.resource { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 20px; border: 1px solid #222; border-radius: 24px; background: #222; color: #fff; line-height: 1.3; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none; }
+.resource + .resource { color: #222; background: #fff; }
+.resource svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.status { color: #666; margin: 10px 0 0; font-size: 12px; }
+.reading { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 4fr); gap: 6%; border-top: 2px solid #171717; }
+nav { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 36px 0; }
+nav a { font-size: 14px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+section { padding: 31px 0 37px; border-bottom: 1px solid #dedede; scroll-margin-top: 20px; }
+h2 { margin: 0 0 12px; font-family: inherit; font-size: clamp(25px, 3vw, 34px); font-weight: 650; line-height: 1.2; letter-spacing: -.04em; }
+article p { margin: 0; font-size: 16px; line-height: 1.8; color: #606060; }
+@media(max-width: 650px) {
+  .reading { display: block; }
+  nav { flex-direction: row; gap: 22px; padding: 15px 0; border-bottom: 1px solid #ddd; }
+  .authors { gap: 8px 16px; }
+}
+
+figure { margin: 24px 0 0; }
+.image-space { aspect-ratio: 2.7; display: grid; place-items: center; border: 1px solid #ddd; background: #f8f8f8; color: #737373; font-size: 14px; letter-spacing: -.01em; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { margin-top: 9px; font-size: 14px; line-height: 1.55; color: #555; }
+figcaption b { margin-right: .5em; color: #222; }
+article p { color: #373737; font-size: 17px; line-height: 1.85; letter-spacing: -.012em; }
+@media(max-width:650px){ .image-space { aspect-ratio: 2; } }
+</style></head><body>
+
+<main><div class="hero">
+<!-- 최종 논문 제목을 title과 h1에 입력하세요. -->
+<h1>마취 약물 제어를 위한<br>환자 시뮬레이션과 강화학습</h1>
+<div class="authors" aria-label="저자"><a href="https://github.com/GodoIcando">신민지</a><a href="https://github.com/dreamingjayden">윤건영</a><a href="https://github.com/opera12309">김지민</a><a href="https://github.com/sally014701-commits">박호연</a></div>
+<!-- 공개할 때 button을 a로 바꾸고 disabled 대신 href를 지정하세요. -->
+<div class="resources">
+<button class="resource" disabled aria-describedby="status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4z M12 2v5h4 M7 11h6 M7 14h5"/></svg>Paper</button>
+<button class="resource" disabled aria-describedby="status"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="4.5" rx="6.5" ry="2.5"/><path d="M3.5 4.5v10c0 3.5 13 3.5 13 0v-10 M3.5 9.5c0 3.5 13 3.5 13 0"/></svg>Dataset</button></div>
+<p class="status" id="status">논문 및 데이터셋 링크 준비 중</p></div>
+<!-- 대표 그림과 캡션을 추가할 자리 -->
+<div class="reading"><nav aria-label="페이지 목차"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a></nav><article>
+<section id="abstract"><h2>Abstract</h2>
+<p>같은 환자에게 다른 방식으로 약물을 투여했다면 마취 상태는 어떻게 달라졌을까요? 이 연구는 수술 중 기록된 생체신호와 투약 이력을 바탕으로 환자 반응을 모사하고, 가상 환자에서 강화학습 기반 약물 제어 전략을 평가하는 것을 목표로 합니다.</p>
+</section>
+<section id="method"><h2>Method</h2>
+<p>VitalDB의 환자별 투약 기록과 생체신호를 시간순으로 맞춥니다. 초기에는 실제 투약 기록을 따라 시뮬레이션하고, 정해진 시점부터 강화학습 정책이 투여량을 선택하도록 합니다. 전환 이후에는 마취 깊이(BIS), 평균동맥압(MAP), 심박수(HR), 수술 자극 반응 지표(SPI)의 변화를 추적합니다.</p>
+<figure>
+<!-- 이미지 업로드 후 아래 div 한 줄을 <img src="images/method.png" alt="실제 투약 기록에서 강화학습 제어로 전환하는 시뮬레이션 과정."> 로 교체하세요. -->
+<div class="image-space">연구 개요도 삽입 위치</div>
+<figcaption><b>그림 1.</b>실제 투약 기록에서 강화학습 제어로 전환하는 시뮬레이션 과정.</figcaption></figure>
+</section>
+<section id="results"><h2>Results</h2>
+<p>평가는 두 단계로 구성합니다. 먼저 실제 투약 기록을 입력했을 때 모의 생체신호가 관측값을 얼마나 잘 따라가는지 확인합니다. 이어서 같은 환자 상태에서 제어권을 전환한 뒤, 정책이 선택한 투여량과 네 지표의 시간 경과를 비교합니다.</p>
+<figure>
+<!-- 이미지 업로드 후 아래 div 한 줄을 <img src="images/results.png" alt="제어 전환 시점을 기준으로 정렬한 약물 투여량과 생체신호."> 로 교체하세요. -->
+<div class="image-space">결과 그래프 삽입 위치</div>
+<figcaption><b>그림 2.</b>제어 전환 시점을 기준으로 정렬한 약물 투여량과 생체신호.</figcaption></figure>
+</section>
+</article></div></main></body></html>
