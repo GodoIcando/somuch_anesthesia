@@ -1,72 +1,615 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>마취 약물 제어를 위한 환자 시뮬레이션과 강화학습</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#245ce8">
+<title>마취약물 자동화 관제 · 쏘마취 | 융합연구학점제 결과보고서</title>
+<meta name="description" content="오프라인 강화학습 기반 마취약물 자동화 관제: 안전성 검증 및 휴먼-인-더-루프 파일럿 (2026학년도 2학기 융합연구학점제)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root { color-scheme: light; font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", Arial, sans-serif; color: #161616; background: #fff; }
-* { box-sizing: border-box; }
-body { margin: 0; word-break: keep-all; }
-main { max-width: 1120px; margin: auto; padding: 0 clamp(22px, 6vw, 72px) 64px; }
-.hero { text-align: center; padding: clamp(64px, 10vw, 124px) 0 clamp(50px, 6vw, 84px); }
-h1 { max-width: 900px; margin: 0 auto; font-size: clamp(33px, 5.4vw, 66px); line-height: 1.12; letter-spacing: -.048em; font-weight: 700; text-wrap: balance; }
-.authors, .resources { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
-.authors { gap: 8px 24px; margin-top: 24px; font-size: clamp(16px, 2vw, 20px); }
-a { color: inherit; text-decoration-color: #aaa; text-underline-offset: .25em; }
-a:hover { text-decoration-color: #111; }
-a:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
-.resources { gap: 8px; margin-top: 30px; }
-.resource { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 20px; border: 1px solid #222; border-radius: 24px; background: #222; color: #fff; line-height: 1.3; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none; }
-.resource + .resource { color: #222; background: #fff; }
-.resource svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.status { color: #666; margin: 10px 0 0; font-size: 12px; }
-.reading { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 4fr); gap: 6%; border-top: 2px solid #171717; }
-nav { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 36px 0; }
-nav a { font-size: 14px; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-section { padding: 31px 0 37px; border-bottom: 1px solid #dedede; scroll-margin-top: 20px; }
-h2 { margin: 0 0 12px; font-family: inherit; font-size: clamp(25px, 3vw, 34px); font-weight: 650; line-height: 1.2; letter-spacing: -.04em; }
-article p { margin: 0; font-size: 16px; line-height: 1.8; color: #606060; }
-@media(max-width: 650px) {
-  .reading { display: block; }
-  nav { flex-direction: row; gap: 22px; padding: 15px 0; border-bottom: 1px solid #ddd; }
-  .authors { gap: 8px 16px; }
+:root{
+  --blue:#245ce8;--blue-d:#1a45b8;--blue-l:#eaf0fe;--navy:#0b1730;--ink:#101828;--muted:#5b6678;--line:#e4e8ef;--bg:#fff;--soft:#f5f7fb;
+  --ok:#0e9f6e;--warn:#d97706;--bad:#dc2626;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.78;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+p{margin:0 0 14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-figure { margin: 24px 0 0; }
-.image-space { aspect-ratio: 2.7; display: grid; place-items: center; border: 1px solid #ddd; background: #f8f8f8; color: #737373; font-size: 14px; letter-spacing: -.01em; }
-figure img { width: 100%; height: auto; display: block; }
-figcaption { margin-top: 9px; font-size: 14px; line-height: 1.55; color: #555; }
-figcaption b { margin-right: .5em; color: #222; }
-article p { color: #373737; font-size: 17px; line-height: 1.85; letter-spacing: -.012em; }
-@media(max-width:650px){ .image-space { aspect-ratio: 2; } }
-</style></head><body>
+<style>
+header.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:26px;height:60px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.brand{font-weight:900;letter-spacing:.04em;color:var(--navy);text-decoration:none;font-size:15px}
+.brand i{font-style:normal;color:var(--blue)}
+header.nav a.l{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:600}
+header.nav a.l:hover,header.nav a.l.on{color:var(--blue)}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">SOMA<i>ECHWI</i></a>
+  <a class="l" href="#intro">프로젝트</a><a class="l" href="#method">시뮬레이터·학습</a><a class="l" href="#results">결과</a><a class="l" href="#replay">리플레이</a><a class="l" href="#conclusion">결론</a><a class="l" href="#refs">참고문헌</a><a class="l" href="#appendix">부록</a>
+</div></header>
 
-<main><div class="hero">
-<!-- 최종 논문 제목을 title과 h1에 입력하세요. -->
-<h1>마취 약물 제어를 위한<br>환자 시뮬레이션과 강화학습</h1>
-<div class="authors" aria-label="저자"><a href="https://github.com/GodoIcando">신민지</a><a href="https://github.com/dreamingjayden">윤건영</a><a href="https://github.com/opera12309">김지민</a><a href="https://github.com/sally014701-commits">박호연</a></div>
-<!-- 공개할 때 button을 a로 바꾸고 disabled 대신 href를 지정하세요. -->
-<div class="resources">
-<button class="resource" disabled aria-describedby="status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4z M12 2v5h4 M7 11h6 M7 14h5"/></svg>Paper</button>
-<button class="resource" disabled aria-describedby="status"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="4.5" rx="6.5" ry="2.5"/><path d="M3.5 4.5v10c0 3.5 13 3.5 13 0v-10 M3.5 9.5c0 3.5 13 3.5 13 0"/></svg>Dataset</button></div>
-<p class="status" id="status">논문 및 데이터셋 링크 준비 중</p></div>
-<!-- 대표 그림과 캡션을 추가할 자리 -->
-<div class="reading"><nav aria-label="페이지 목차"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a></nav><article>
-<section id="abstract"><h2>Abstract</h2>
-<p>같은 환자에게 다른 방식으로 약물을 투여했다면 마취 상태는 어떻게 달라졌을까요? 이 연구는 수술 중 기록된 생체신호와 투약 이력을 바탕으로 환자 반응을 모사하고, 가상 환자에서 강화학습 기반 약물 제어 전략을 평가하는 것을 목표로 합니다.</p>
-</section>
-<section id="method"><h2>Method</h2>
-<p>VitalDB의 환자별 투약 기록과 생체신호를 시간순으로 맞춥니다. 초기에는 실제 투약 기록을 따라 시뮬레이션하고, 정해진 시점부터 강화학습 정책이 투여량을 선택하도록 합니다. 전환 이후에는 마취 깊이(BIS), 평균동맥압(MAP), 심박수(HR), 수술 자극 반응 지표(SPI)의 변화를 추적합니다.</p>
-<figure>
-<!-- 이미지 업로드 후 아래 div 한 줄을 <img src="images/method.png" alt="실제 투약 기록에서 강화학습 제어로 전환하는 시뮬레이션 과정."> 로 교체하세요. -->
-<div class="image-space">연구 개요도 삽입 위치</div>
-<figcaption><b>그림 1.</b>실제 투약 기록에서 강화학습 제어로 전환하는 시뮬레이션 과정.</figcaption></figure>
-</section>
-<section id="results"><h2>Results</h2>
-<p>평가는 두 단계로 구성합니다. 먼저 실제 투약 기록을 입력했을 때 모의 생체신호가 관측값을 얼마나 잘 따라가는지 확인합니다. 이어서 같은 환자 상태에서 제어권을 전환한 뒤, 정책이 선택한 투여량과 네 지표의 시간 경과를 비교합니다.</p>
-<figure>
-<!-- 이미지 업로드 후 아래 div 한 줄을 <img src="images/results.png" alt="제어 전환 시점을 기준으로 정렬한 약물 투여량과 생체신호."> 로 교체하세요. -->
-<div class="image-space">결과 그래프 삽입 위치</div>
-<figcaption><b>그림 2.</b>제어 전환 시점을 기준으로 정렬한 약물 투여량과 생체신호.</figcaption></figure>
-</section>
-</article></div></main></body></html>
+<style>
+.hero{padding:76px 0 56px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f3f6fd 0,#fff 100%)}
+.eyebrow{font-size:13.5px;font-weight:800;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6.4vw,68px);line-height:1.12;letter-spacing:-.045em;font-weight:900;margin:14px 0 22px;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{font-size:clamp(17px,2.1vw,20px);font-weight:700;color:#1d2a44;max-width:760px;line-height:1.65;margin-bottom:12px}
+.hero .subl{max-width:760px;color:var(--muted);margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{background:var(--blue-d)}
+.btn.d{border-style:dashed;color:var(--muted);border-color:#b9c2d3;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chip{font-size:13.5px;font-weight:700;padding:5px 13px;border-radius:99px;background:var(--blue-l);color:var(--blue-d)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.strip div{padding:20px 22px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.04em;color:var(--navy);font-weight:900}
+.strip b small{font-size:.5em;font-weight:800;color:var(--blue);margin-left:3px}
+.strip span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:6px}
+.team{margin-top:26px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 24px}
+.team b{color:var(--ink)}
+.heroimg{margin-top:34px;position:relative;border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px 22px 14px;overflow:hidden}
+.heroimg .tag{position:absolute;left:22px;top:14px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.heroimg .tag2{position:absolute;right:22px;top:14px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.heroimg img{display:block;width:100%;height:auto;margin-top:18px}
+</style>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">쏘마취 · 융합연구학점제 2026-2</div>
+  <h1>BIS 너머를 보는<br><em>마취약물 자동화 관제</em></h1>
+  <p class="lead">오프라인 강화학습 기반 마취약물 자동화 관제: 안전성 검증 및 휴먼-인-더-루프 파일럿</p>
+  <p class="subl">진정(BIS)·혈역학(MAP·HR)·진통(SPI)을 하나의 환경에 담은 환자 시뮬레이터 위에서 프로포폴과 레미펜타닐 투여를 학습한 강화학습 에이전트를 만들고, 기준 모델과 비교해 검증했습니다.</p>
+  <div class="ctas"><a class="btn p" href="#replay">▶ 투여 리플레이 보기</a><a class="btn" href="#results">결과 요약</a><a class="btn" href="https://github.com/GodoIcando/somuch_anesthesia" target="_blank" rel="noopener">GitHub 저장소 ↗</a></div>
+  <div class="chips"><span class="chip">PPO 강화학습</span><span class="chip">환자 시뮬레이터</span><span class="chip">VitalDB</span><span class="chip">SPI 추정</span><span class="chip">휴먼-인-더-루프</span></div>
+  <div class="strip">
+    <div><b>4<small>신호</small></b><span>BIS · MAP · HR · SPI 동시 예측</span></div>
+    <div><b>62<small>명</small></b><span>실제 SPI 기록으로 검증한 환자</span></div>
+    <div><b>57·16·14</b><span>강화학습 train · dev · test 환자</span></div>
+    <div><b>700,416<small>step</small></b><span>PPO 최종 모델 학습량</span></div>
+  </div>
+  <div class="team"><span><b>팀</b> 쏘마취</span><span><b>유형</b> 학술연구(조사·분석/실험·실습)</span><span><b>팀원</b> 박호연(팀장·국어국문) · 신민지(인공지능융합) · 윤건영(의예) · 김지민(의예)</span><span><b>지도교수</b> 심재금</span></div>
+  <div class="heroimg"><span class="tag">MODEL</span><span class="tag2">PPGA FORECAST</span>
+    <img src="assets/fig5.png" alt="잠재 상태 전이 기반 PPGA 예측 모델 구조" data-zoom></div>
+</div></section>
+
+<style>
+section.s{padding:84px 0;border-bottom:1px solid var(--line)}
+section.s.alt{background:var(--soft)}
+.sh{display:flex;align-items:flex-start;gap:20px;margin-bottom:34px}
+.sh .rn{font-size:44px;line-height:1;font-weight:900;color:var(--blue);letter-spacing:-.04em;min-width:64px}
+.sh .ey{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.sh h2{font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:-.04em;font-weight:900;margin:2px 0 0;color:var(--navy)}
+.sh p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.nlab{display:flex;align-items:center;gap:10px;margin:44px 0 10px}
+.nlab b{font-size:13px;font-weight:800;color:#fff;background:var(--navy);padding:3px 9px;border-radius:7px;letter-spacing:.04em}
+.nlab h3{margin:0;font-size:22px;letter-spacing:-.03em;font-weight:800;color:var(--navy)}
+h4{font-size:17.5px;margin:28px 0 8px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+h4.sm{font-size:15.5px;color:var(--muted);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.alt .card{border-color:#e0e6f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:16px 0}
+.grid .card h4{margin:0 0 6px;font-size:16.5px}
+.grid .card p{margin:0;font-size:15.5px;color:#2b3648}
+.num{display:inline-block;font-size:12.5px;font-weight:900;color:var(--blue);letter-spacing:.08em;margin-bottom:6px}
+.callout{border-left:4px solid var(--blue);background:var(--blue-l);border-radius:0 14px 14px 0;padding:15px 20px;margin:20px 0;font-size:16px}
+.todo{border:1.5px dashed #e3b45c;background:#fff8e8;border-radius:14px;padding:15px 20px;margin:18px 0;font-size:15px}
+.todo b{color:#b45309}
+.cite{font-size:.75em;vertical-align:super;color:var(--blue);font-weight:800}
+.cap{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+figure{margin:22px 0;position:relative}
+figure img,.zoomable{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff;display:block;cursor:zoom-in}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.zb{position:absolute;right:10px;top:10px;font-size:12.5px;font-weight:700;background:rgba(11,23,48,.82);color:#fff;border-radius:8px;padding:4px 10px;pointer-events:none}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border:1px solid var(--line)}
+th,td{padding:11px 15px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--soft);font-weight:800;font-size:13px;color:#2b3648}
+tr:last-child td{border-bottom:0}
+td.best{font-weight:900;color:var(--blue)}
+td.l{text-align:left;white-space:normal}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 20px;margin:14px 0;overflow-x:auto;font-size:17.5px;text-align:center;color:var(--navy)}
+code{background:#eef1f7;padding:1px 6px;border-radius:5px;font-size:.88em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.tile{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px 22px}
+.tile b{display:block;font-size:38px;line-height:1.05;font-weight:900;letter-spacing:-.045em;color:var(--blue)}
+.tile span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
+</style>
+
+<section class="s" id="intro"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅰ</div><div><div class="ey">Background</div><h2>서론</h2><p>BIS만 보는 마취 자동화의 빈틈에서 출발합니다.</p></div></div>
+
+  <div class="callout"><b>초록</b><br>전신마취 중 약물 투여 자동화는 BIS 하나만 되먹임 신호로 쓰는 경우가 많아 혈압과 진통이 따로 관리되지 않는다. 본 연구는 BIS·MAP·HR·SPI를 함께 다루는 강화학습 환경을 만들고, VitalDB 수술 변동을 재생하는 환자 시뮬레이터와 PPGA 예측 기반 SPI 추정 모델(실제 환자 62명 검증, MAE 15.84)을 구축했다. PF로 추정한 환자별 PK/PD 파라미터를 관측에 포함한 PPO 에이전트(C)를 test 14명에서 BIS 기준 모델(BIS10)과 비교한 결과, SPI 25–50 유지율은 같았고(0.73 대 0.72) 첫 5분 SPI&gt;50 시간은 짧았으나(2.08분 대 2.33분), 프로포폴 사용이 늘어 BIS 40–60 유지율은 낮았다(0.75 대 0.83).</div>
+
+  <div class="nlab"><b>01</b><h3>연구 배경 및 필요성</h3></div>
+  <p>전신마취는 무의식·진통·부동이 동시에 유지되어야 하며, 유지기에는 프로포폴과 레미펜타닐을 지속 주입한다. 같은 용량에도 환자 반응 차이가 크고, 모집단 PK/PD 모델도 환자별 농도 예측오차가 <b>4–87%</b>로 넓게 분포한다<span class="cite">[1,2]</span>.</p>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h4>BIS만으로는 부족하다</h4><p>Joosten 등<span class="cite">[4]</span>의 RCT에서 BIS 폐루프는 BIS 40–60 유지 시간을 84%(수동 56%)로 늘렸지만 MAP 60 mmHg 미만 시간은 같았다.</p></div>
+    <div class="card"><span class="num">02</span><h4>혈압은 따로 관리해야 한다</h4><p>MAP 65 mmHg 미만 노출은 급성 신손상·심근 손상과 연관되고<span class="cite">[5]</span>, POQI 2024는 고위험 환자에서 MAP ≥ 60 mmHg를 권고한다<span class="cite">[6]</span>.</p></div>
+    <div class="card"><span class="num">03</span><h4>진통은 BIS에 보이지 않는다</h4><p>PPGA와 HBI로 수술 자극을 수치화한 SPI가 개발되었고<span class="cite">[7]</span>, 다기관 RCT는 통증 모니터 부재를 한계로 밝혔다<span class="cite">[8]</span>.</p></div>
+  </div>
+
+  <div class="nlab"><b>02</b><h3>선행연구</h3></div>
+  <h4>가. 강화학습 기반 마취 약물 제어</h4>
+  <p>Moore<span class="cite">[9]</span>와 Padmanabhan<span class="cite">[10]</span>에서 시작해 Yun<span class="cite">[11]</span>은 VitalDB 약 3,000명으로 심층강화학습의 실현 가능성을, Cai<span class="cite">[12]</span>는 오프라인 강화학습 개인화를 보였다. Tu<span class="cite">[13]</span>의 다중 목표 제어와 Li<span class="cite">[14]</span>의 다중 에이전트가 이어졌으나 <b>Li의 보상은 BIS만</b>으로 구성되어 MAP·HR은 관측에만 쓰였다. 환자별 PK/PD 추정<span class="cite">[15,16]</span>은 주로 모델 기반 제어에 쓰였고 강화학습 관측으로는 제공되지 않았다.</p>
+  <h4>나. 강화학습용 마취 환자 시뮬레이터</h4>
+  <p>정책은 시행착오로 학습하므로 실제 환자에게 직접 학습시킬 수 없다<span class="cite">[17]</span>. 대표적인 AReS<span class="cite">[18]</span>는 Eleveld<span class="cite">[1]</span>·Su<span class="cite">[19,20]</span> 모델에 <b>미리 정한 자극 프로파일</b>을 더한다. 그러나 실제 자극 반응은 시술마다 크고 MAP 상승이 최대 약 28 mmHg에 이르며<span class="cite">[21]</span>, 임상의가 적정한 기록에는 용량-효과가 역전되는 <b>적정 역설</b>이 있다<span class="cite">[23]</span>.</p>
+  <h4>다. 통각 지표 SPI</h4>
+  <p>SPI는 PPGA에 더 큰 가중치를 두고 0–100으로 표현한다<span class="cite">[7]</span>. 레미펜타닐 농도를 잘 반영하고<span class="cite">[25]</span> SPI 유도 투여가 약물 사용량과 회복 시간을 줄인다는 보고<span class="cite">[26,27]</span>가 있으나, <b>시뮬레이터나 강화학습의 보상·관측에 SPI를 넣은 연구는 없었다.</b></p>
+
+  <div class="nlab"><b>03</b><h3>연구 목적</h3></div>
+  <p>환자별 추정 정보, 실제 수술 중 신호 변동, 진통 지표를 <b>하나의 강화학습 환경</b>에서 결합한다.</p>
+  <div class="grid">
+    <div class="card"><span class="num">STEP 01</span><h4>환자 맥락 연결</h4><p>PF로 추정한 환자별 PK/PD 파라미터를 PPO 관측의 맥락 정보로 연결</p></div>
+    <div class="card"><span class="num">STEP 02</span><h4>다중 신호 시뮬레이터</h4><p>VitalDB 수술 변동을 재생하는 시뮬레이터 + 약물에 반응하는 SPI 추정 모델</p></div>
+    <div class="card"><span class="num">STEP 03</span><h4>투여 정책 학습·검증</h4><p>BIS·MAP·HR·SPI 위에서 프로포폴·레미펜타닐 투여를 학습하고 기준 모델과 비교</p></div>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:1fr 34px 1.5fr 34px 1fr;gap:0;margin:22px 0 6px;align-items:stretch}
+.fb{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14.5px}
+.fb b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--navy)}
+.fb.a{border-color:var(--blue);background:var(--blue-l)}
+.fb ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:22px;font-weight:900}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg);height:30px}}
+</style>
+<section class="s alt" id="method"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅱ</div><div><div class="ey">Method</div><h2>연구 방법</h2><p>데이터 → 환자 시뮬레이터 → 강화학습</p></div></div>
+
+  <div class="nlab"><b>01</b><h3>연구 데이터 및 전처리</h3></div>
+  <div class="grid">
+    <div class="card"><span class="num">PUBLIC</span><h4>VitalDB<span class="cite">[24]</span></h4><p>서울대병원 수술 환자의 고해상도 다중 생체신호 DB. BIS·MAP·HR·약물 주입과 PPG 파형(PPGA 추출)을 시뮬레이터 학습과 수술 변동 재생에 사용했다.</p></div>
+    <div class="card"><span class="num">PRIVATE</span><h4>SPI 측정 기록</h4><p>VitalDB에는 SPI가 없어, 실제 SPI가 측정된 환자 <b>69명</b>의 기록(심재금 교수 제공)으로 SPI 추정 모델을 검증했다. 공통 조건을 충족한 62명을 사용했다.</p></div>
+  </div>
+  <div class="todo"><b>작성 보완 필요</b> · 데이터셋 세부 설명과 전처리·환자 선정(제외) 기준은 원본 양식에 메모만 있어 아직 담지 못했습니다.</div>
+
+  <div class="nlab"><b>02</b><h3>환자 시뮬레이션 모델</h3></div>
+  <p>BIS·MAP·HR은 하나의 예측 모델로, <b>SPI는 분리</b>해 구성했다. VitalDB에 SPI가 없어 비공개 환자 기록으로 따로 검증해야 했기 때문이다. 둘을 통합한 시뮬레이터의 코드는 GitHub에 공개한다.</p>
+  <div class="flow">
+    <div class="fb a"><b>PPO 에이전트</b>관측을 보고 프로포폴·레미펜타닐 투여율 결정 (10초 간격)</div><div class="ar">→</div>
+    <div class="fb"><b>통합 환자 시뮬레이터</b><ul><li>BIS·MAP·HR 예측 모델 (VitalDB)</li><li>실제 수술 변동 재생</li><li>PPGA 예측 + HR→HBI → <b>SPI</b></li><li>PF 환자별 PK/PD 추정</li></ul></div><div class="ar">→</div>
+    <div class="fb a"><b>관측 · 보상</b>BIS · MAP · HR · SPI, 목표 범위 이탈 벌점</div>
+  </div>
+  <p class="cap" style="text-align:center">↺ 관측이 다시 에이전트로 돌아가는 폐루프</p>
+  <div class="todo"><b>작성 보완 필요</b> · BIS·MAP·HR 예측 모델의 구조 설명은 원본 양식에 아직 비어 있습니다.</div>
+
+  <h4>SPI 예측 모델</h4>
+  <p>SPI는 정규화한 PPGA와 HBI를 0.7 : 0.3으로 결합한 값이다<span class="cite">[7]</span>.</p>
+  <div class="f">SPI = 100 − ( 0.7 × PPGA<sub>norm</sub> + 0.3 × HBI<sub>norm</sub> )</div>
+  <p>PPG 파형 전체를 복원하면 위상까지 맞춰야 해 오차가 SPI에 누적된다. 그래서 <b>PPGA와 HBI만 따로 추정</b>하는 간접 구조를 택했다.</p>
+  <div class="grid">
+    <div class="card"><span class="num">HBI</span><h4>HR에서 계산</h4><p>심박 간격은 심박수의 역수. 시뮬레이터 1초 HR의 최근 5초 평균으로 구한다.</p><div class="f" style="font-size:15.5px;margin:12px 0 0">HBI = 60000 / HR<sub>5s</sub> (ms)</div></div>
+    <div class="card"><span class="num">PPGA</span><h4>딥러닝으로 예측</h4><p>혈관 반응과 약물 영향을 받아 HR만으로는 구할 수 없어, 생체신호·약물 이력으로 학습한 Transformer 모델로 예측한다.</p></div>
+  </div>
+
+  <h4>잠재 공간 기반 PPGA 예측 모델</h4>
+  <div class="grid">
+    <div class="card"><span class="num">INPUT</span><h4>24 × 28</h4><p>MAP·HR·BIS + 약물 4채널, 시점당 28차원. 최근 120초(5초 × 24시점).</p></div>
+    <div class="card"><span class="num">ENCODER</span><h4>Causal Transformer</h4><p>64차원 임베딩, 4-head 2층. 마지막 출력을 32차원 잠재 상태 z₀로 변환.</p></div>
+    <div class="card"><span class="num">DECODER</span><h4>잔차 전이 + 공유 디코더</h4><p>z<sub>k+1</sub> = z<sub>k</sub> + T(z<sub>k</sub>)를 6번 적용해 30초 PPGA 예측. 시뮬레이터는 +5초 값을 사용.</p></div>
+  </div>
+
+  <h4>환자별 고정 기준값 정규화 (Continuous Fixed)</h4>
+  <p>PPGA 절대 크기는 환자마다 달라 기준이 필요하다. 최초 유효 시점부터 <b>300초간 예측 PPGA의 중앙값 R</b>을 고정하고(최소 20표본, 양수), 상대 크기를 연속 함수로 바꾼다.</p>
+  <div class="f">P<sub>fixed</sub> = 100 × p / ( p + R )</div>
+  <div class="grid">
+    <div class="card"><h4>성질</h4><p>p = R이면 50, R/2이면 약 33.3, 2R이면 약 66.7. R이 양수로 고정되면 <b>단조 증가</b>라 PPGA 증감 방향이 뒤집히지 않는다.</p></div>
+    <div class="card"><h4>후처리</h4><p>HBI는 기존 방식(누적 히스토그램 + 정규분포 CDF), 0.7/0.3 결합 후 0–100으로 자르고 5초 중앙값 필터와 시간상수 5초 지수이동평균을 적용.</p></div>
+  </div>
+  <div class="callout">정규화 선정 근거와 비교 실험은 <a href="#appendix">부록 A</a>에 있습니다.</div>
+
+  <div class="nlab"><b>03</b><h3>강화학습 기반 마취약물 제어</h3></div>
+  <div class="grid">
+    <div class="card"><span class="num">STATE</span><h4>관측 18차원</h4><p>BIS·MAP·HR·SPI + PF 추정 환자 PK/PD 파라미터 + 인구통계. SPI 무효면 0.</p></div>
+    <div class="card"><span class="num">ACTION</span><h4>투여율 2개</h4><p>프로포폴·레미펜타닐 (연속값). 10초마다 결정, 한 에피소드는 약 43분(257 step).</p></div>
+    <div class="card"><span class="num">SPLIT</span><h4>57 · 16 · 14</h4><p>train / dev / test 환자. 병렬 환경 8개, n_steps 512, batch 256.</p></div>
+  </div>
+  <h4>보상 함수</h4>
+  <p>기본 보상(BIS10)은 BIS·MAP·HR 범위 이탈과 투여량 급변 벌점의 합이다. 제안 모델 C는 두 항을 더한다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>항목</th><th style="text-align:left">목표 / 의미</th></tr></thead>
+    <tbody>
+    <tr><td>BIS</td><td class="l">40–60 (목표 50)</td></tr>
+    <tr><td>SPI</td><td class="l">25–50 + 45 초과분에 <b>상방 약한 벌점</b>(가중치 0.25, 상한 없음)</td></tr>
+    <tr><td>MAP / HR</td><td class="l">65–100 mmHg / 50–100 bpm</td></tr>
+    <tr><td>투여량 변화</td><td class="l">데드밴드 0.05를 넘는 급변 벌점</td></tr>
+    <tr><td>레미펜타닐 감량 (E2)</td><td class="l">초반 12 step 동안의 급격한 감량에 벌점(가중치 0.5)</td></tr>
+    </tbody></table></div>
+  <h4>알고리즘 및 학습 전략</h4>
+  <p>Stable-Baselines3 PPO에 PF 환자 추정을 결합했다(PPO-PF). <b>C의 핵심 차이는 관측 정규화</b>다. 기준 BIS10은 MAP·HR·SPI를 /100으로 스케일링해 SPI 20→70이 입력 0.5에 그치지만, C는 목표 중심 /20 스케일로 변화를 더 크게 전달한다. 학습 seed 0·1·2로 700,416 step 학습했고, 수렴 기준을 미리 정해 미수렴 run만 +700k step 이어 학습했다.</p>
+  <h4>의료진 개입 및 제어권 전환</h4>
+  <p>에이전트는 시작 시 임상 기록의 레미펜타닐 투여율을 <b>인계(handoff)</b>받는다. 비교 기준으로 인계 투여율을 유지하는 <code>hold_handoff</code>와 투약을 중단하는 <code>drugs_off</code>를 함께 평가한다.</p>
+</div></section>
+
+<section class="s" id="results"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅲ</div><div><div class="ey">Evaluation</div><h2>실험 설계 및 평가</h2><p>시뮬레이터 검증 → 정책 평가</p></div></div>
+
+  <div class="nlab"><b>01</b><h3>환자 시뮬레이션 모델 평가</h3></div>
+  <div class="todo"><b>작성 보완 필요</b> · BIS·MAP·HR 예측 성능 수치와 실제 환자 값 비교 그래프가 들어갈 자리입니다.</div>
+  <h4>PPGA 예측 성능 (VitalDB)</h4>
+  <p>수술 사례 단위로 분할해 같은 사례가 섞이지 않게 했고, 테스트 478개 사례의 <b>199,101개</b> 미래 PPGA 관측값으로 평가했다. 배치 256, 학습률 0.001, 최대 20 epoch, 조기 종료 5 epoch.</p>
+  <div class="tiles">
+    <div class="tile"><b>9.96</b><span>MAE</span></div><div class="tile"><b>12.56</b><span>RMSE</span></div><div class="tile"><b>0.263</b><span>Pearson r</span></div><div class="tile"><b>−8.0%</b><span>평균값 기준 모델 대비 MAE (중앙값 기준 −5.7%)</span></div>
+  </div>
+  <div class="callout">상수 예측보다 절대오차는 낮지만 <b>상관(0.263)은 제한적</b>이다. 말초혈관 반응·수술 자극·측정 환경 등 입력만으로 설명되지 않는 요인 때문으로 해석한다.</div>
+  <h4>실제 환자 기록 기반 SPI 추정 성능</h4>
+  <p>SPI가 측정된 환자 62명, 기준값 산출 구간을 제외한 <b>43,757개</b> 관측값에서 실측과 추정을 비교했다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>모델</th><th>MAE</th><th>RMSE</th><th>Pearson r</th><th>R²</th><th>Bias</th><th>ΔSPI MAE</th></tr></thead>
+    <tbody><tr><td>Continuous Fixed (최종)</td><td>15.837</td><td>18.048</td><td>0.454</td><td>−1.019</td><td>−2.240</td><td>2.247</td></tr></tbody></table></div>
+  <figure><img src="assets/fig4.png" alt="실제 SPI 측정값과 모델 추정값 비교" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 1. 실제 SPI(검정)와 세 정규화 방식의 추정값 (사례별 MAE 표기)</figcaption></figure>
+  <p>일부 환자에서는 수준과 장기 추세를 재현했지만 급변과 단기 변동에서는 오차가 컸고, 평균 R²가 음수여서 <b>실제 SPI 변동을 충분히 설명하지는 못하는 한계</b>가 있다.</p>
+
+  <div class="nlab"><b>02</b><h3>강화학습 모델 평가</h3></div>
+  <h4>비교 모델 및 실험 조건</h4>
+  <div class="tw"><table>
+    <thead><tr><th>모델</th><th style="text-align:left">설명</th></tr></thead>
+    <tbody>
+    <tr><td><b style="color:var(--blue)">C (제안)</b></td><td class="l">관측 /20 + BIS10 보상 + E2 + SPI45 상방 벌점</td></tr>
+    <tr><td><b>BIS10 (기준)</b></td><td class="l">BIS 중심 기본 보상, MAP·HR·SPI 관측 /100</td></tr>
+    <tr><td><b style="color:#0f9d8a">A</b></td><td class="l">C와 같은 보상, 관측만 /100</td></tr>
+    <tr><td><b style="color:#c47a00">E123</b></td><td class="l">dev 비교용 보상 변형 모델</td></tr>
+    <tr><td><b style="color:#8795ab">hold_handoff / drugs_off</b></td><td class="l">인계 투여율 유지 / 투약 중단 (비교 기준선)</td></tr>
+    </tbody></table></div>
+  <p class="cap">값은 환자별 평가 seed 3개의 중앙값을 환자 간 중앙값으로 요약했다. 총보상은 정의가 달라 모델 간 비교하지 않았다. 모델 선택에는 dev, 최종 판단에는 test를 사용했다.</p>
+
+  <h4>dev 결과 (16명)</h4>
+  <div class="card"><div id="chart-dev"></div></div>
+  <p style="margin-top:14px">dev에서 C는 A·E123보다 BIS 유지가 낫고 프로포폴을 적게 썼지만(C−A 프로포폴 −13, p&lt;0.001) <b>BIS10을 넘지 못했다</b>(−0.027, p=0.02). SPI 유지율은 BIS10과 같았다(p=0.91). A는 학습 시점에 따라 성능이 크게 흔들려 A와 C의 우열은 확정적이지 않다.</p>
+
+  <h4>test 최종 결과 (14명)</h4>
+  <p>dev 결과를 보고 고른 C(seed 0)와 BIS10(seed 0), 둘 다 700,416 step을 test 14명 × 평가 seed 3개(정책당 42 에피소드)로 비교했다.</p>
+  <div class="tiles">
+    <div class="tile"><b>0.73</b><span>SPI 25–50 유지율 (BIS10 0.72, p=0.14)</span></div>
+    <div class="tile"><b>2.08분</b><span>첫 5분 SPI&gt;50 시간 (BIS10 2.33분, p=0.005)</span></div>
+    <div class="tile"><b>0.75</b><span>BIS 40–60 유지율 (BIS10 0.83, p=0.033)</span></div>
+    <div class="tile"><b>0 / 17</b><span>시작 BIS&lt;40 에피소드 중 미회복 (인계 유지 6건)</span></div>
+  </div>
+  <div class="card"><div id="chart-test"></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>지표 (환자 중앙값)</th><th>인계 유지</th><th>BIS10</th><th>C</th><th>C − BIS10</th><th>p</th></tr></thead>
+    <tbody>
+    <tr><td>BIS 40–60 유지율</td><td>0.38</td><td class="best">0.83</td><td>0.75</td><td>−0.043</td><td>0.033</td></tr>
+    <tr><td>BIS&lt;40 시간 비율</td><td>0.49</td><td class="best">0.09</td><td>0.25</td><td>+0.043</td><td>0.003</td></tr>
+    <tr><td>SPI 25–50 유지율</td><td>0.73</td><td>0.72</td><td>0.73</td><td>+0.023</td><td>0.14</td></tr>
+    <tr><td>첫 5분 SPI&gt;50 (분)</td><td>2.08</td><td>2.33</td><td class="best">2.08</td><td>−0.083</td><td>0.005</td></tr>
+    <tr><td>첫 60초 최저 레미펜타닐</td><td>0.145</td><td>0.025</td><td class="best">0.048</td><td>+0.028</td><td>0.005</td></tr>
+    <tr><td>평균 프로포폴 (µg/kg/min)</td><td>113</td><td class="best">77.7</td><td>81.5</td><td>+8.6</td><td>0.02</td></tr>
+    <tr><td>MAP&lt;65, HR&lt;50 (분)</td><td colspan="5" style="text-align:center;color:var(--muted)">모든 정책 중앙값 0, 유의한 차이 없음</td></tr>
+    </tbody></table></div>
+  <p class="cap">Wilcoxon 부호순위 검정(환자 단위, 양측), 다중 비교 보정 없음. 파란 굵은 글씨는 비교 모델 중 더 나은 값.</p>
+
+  <h4>시작 BIS 그룹별</h4>
+  <div class="tw"><table>
+    <thead><tr><th>시작 BIS</th><th>환자</th><th>BIS 유지 BIS10</th><th>BIS 유지 C</th><th>프로포폴 BIS10</th><th>프로포폴 C</th></tr></thead>
+    <tbody>
+    <tr><td>전체</td><td>14</td><td>0.833</td><td>0.753</td><td>77.7</td><td>81.5</td></tr>
+    <tr><td>&lt; 40</td><td>6</td><td>0.656</td><td>0.533</td><td>76.8</td><td>87.6</td></tr>
+    <tr><td>40–60</td><td>7</td><td>0.926</td><td>0.903</td><td>78.2</td><td>74.4</td></tr>
+    <tr><td>&gt; 60</td><td>1</td><td>0.988</td><td>0.988</td><td>79.0</td><td>75.8</td></tr>
+    </tbody></table></div>
+  <div class="grid">
+    <div class="card"><span class="num">PRO</span><h4>C의 장점</h4><p>인계 직후 레미펜타닐을 더 유지했고(14명 중 10명) 첫 5분 SPI&gt;50 시간이 짧았다.</p></div>
+    <div class="card"><span class="num">CON</span><h4>C의 단점</h4><p>프로포폴을 더 써서 BIS&lt;40 시간이 길었다. 시작 BIS&lt;40 환자 6명 모두에서 BIS 유지율이 낮았다(0.66→0.53, p=0.031).</p></div>
+    <div class="card"><span class="num">SAME</span><h4>같은 점</h4><p>전체 SPI 유지율, MAP·HR 안전 지표, BIS&lt;40 회복 시간(7.1분)은 차이가 없었다.</p></div>
+  </div>
+
+  <h4>입력 반응 시험</h4>
+  <p>정책 궤적에서 입력 하나만 바꿔 투여량 변화를 봤다 (최종 모델, seed 0 / 1 / 2).</p>
+  <div class="tw"><table>
+    <thead><tr><th>모델</th><th>SPI 20→70<br>프로포폴</th><th>SPI 20→70<br>레미펜타닐</th><th>MAP 60→120<br>레미펜타닐</th></tr></thead>
+    <tbody>
+    <tr><td>BIS10</td><td>+3 / +1 / +1</td><td>0.00 / +0.02 / +0.01</td><td>−0.01 / 0.00 / +0.11</td></tr>
+    <tr><td>A</td><td>+2 / +3 / +3</td><td>+0.02 / +0.05 / +0.03</td><td>+0.06 / +0.07 / +0.09</td></tr>
+    <tr><td>E123</td><td>+41 / +3 / +71</td><td>0.00 / +0.27 / −0.02</td><td>+0.16 / +0.26 / +0.29</td></tr>
+    <tr><td class="best">C</td><td class="best">+20 / +24 / +35</td><td class="best">+0.03 / +0.13 / +0.12</td><td class="best">+0.14 / +0.25 / +0.53</td></tr>
+    </tbody></table></div>
+  <div class="callout"><b>관측 스케일 /20은 SPI·MAP을 정책에 전달하는 데 성공했다</b>(C는 세 seed 모두 SPI·MAP이 오르면 레미펜타닐을 올린다). 다만 <b>SPI→프로포폴</b>이라는 잘못된 연결(+20~+35)도 남았다. 시뮬레이터에서 프로포폴은 SPI를 거의 낮추지 못하고(100 증량에 −1.9) BIS만 낮추므로 이 반응은 BIS&lt;40 시간만 늘린다.</div>
+  <h4>안전성 및 의료진 개입</h4>
+  <p>MAP&lt;65 mmHg와 HR&lt;50 bpm 시간은 test 중앙값 0으로 정책 간 차이가 없었다. 시작 BIS&lt;40 에피소드 17개 중 BIS 40 미회복은 C·BIS10 모두 0건이었고, 인계 투여율 유지는 6건이었다.</p>
+</div></section>
+
+<style>
+.stage{background:var(--navy);color:#e8eefc;border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(11,23,48,.25)}
+.sbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:16px}
+.sbar b{font-size:12.5px;letter-spacing:.14em;color:#8fb0ff;font-weight:800}
+.sbar span{font-size:13px;color:#9db0d4}
+.vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.vt{background:#13244a;border:1px solid #1f3566;border-radius:14px;padding:12px 14px}
+.vt .n{font-size:12px;color:#9db0d4;font-weight:700;letter-spacing:.06em}
+.vt .v{font-size:32px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}
+.vt .s{font-size:12.5px;font-weight:700;margin-top:2px}
+.s-ok{color:#4ade9a}.s-warn{color:#fbbf24}.s-bad{color:#f87171}
+.pumps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pump{background:#13244a;border:1px solid #1f3566;border-radius:14px;padding:12px 14px}
+.pump .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#c7d5f2}
+.pump .t em{font-style:normal;font-variant-numeric:tabular-nums;color:#fff}
+.bar{height:10px;border-radius:6px;background:#0b1730;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f86ff,#8fb0ff);border-radius:6px;width:0}
+.live{font-size:14px;color:#c7d5f2;min-height:26px;margin:2px 0 12px}
+#rp svg{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
+.pc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.pbtn{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.pbtn:hover{background:#3a74ff}.pbtn:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+#scrub{flex:1;min-width:160px;accent-color:#6b9bff;height:6px}
+.tm{font-variant-numeric:tabular-nums;font-size:14px;color:#c7d5f2;min-width:108px;text-align:right}
+.spd{display:inline-flex;border:1px solid #2a4380;border-radius:10px;overflow:hidden}
+.spd button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px;font-weight:700;color:#9db0d4}
+.spd button[aria-pressed=true]{background:#2a4380;color:#fff}
+@media(max-width:720px){.vitals{grid-template-columns:repeat(2,1fr)}.pumps{grid-template-columns:1fr}}
+</style>
+<section class="s alt" id="replay"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅳ</div><div><div class="ey">Replay</div><h2>투여 리플레이</h2><p>시뮬레이션 환자에서 에이전트가 약물을 조절하는 43분을 되감아 봅니다.</p></div></div>
+  <div class="stage">
+    <div class="sbar"><b>SIMULATION REPLAY</b><span id="repLabel">test 환자 447 · 모델 C (학습 seed 0) · 평가 seed 0</span></div>
+    <div class="vitals">
+      <div class="vt"><div class="n">BIS · 목표 40–60</div><div class="v" id="vBis">–</div><div class="s" id="sBis"></div></div>
+      <div class="vt"><div class="n">SPI · 목표 25–50</div><div class="v" id="vSpi">–</div><div class="s" id="sSpi"></div></div>
+      <div class="vt"><div class="n">MAP mmHg · 65–100</div><div class="v" id="vMap">–</div><div class="s" id="sMap"></div></div>
+      <div class="vt"><div class="n">HR bpm · 50–100</div><div class="v" id="vHr">–</div><div class="s" id="sHr"></div></div>
+    </div>
+    <div class="pumps">
+      <div class="pump"><div class="t"><span>프로포폴 투여율</span><em id="pPropV">–</em></div><div class="bar"><i id="pPropB"></i></div></div>
+      <div class="pump"><div class="t"><span>레미펜타닐 투여율</span><em id="pRemiV">–</em></div><div class="bar"><i id="pRemiB"></i></div></div>
+    </div>
+    <div class="live" id="live"></div>
+    <div id="rp"></div>
+    <div class="pc">
+      <button class="pbtn" id="play" aria-label="재생">▶</button>
+      <input type="range" id="scrub" min="0" value="0" step="1" aria-label="시간 이동">
+      <span class="tm" id="tm">00:00 / 00:00</span>
+      <span class="spd" role="group" aria-label="재생 속도"><button data-s="1" aria-pressed="false">느리게</button><button data-s="2" aria-pressed="true">보통</button><button data-s="5" aria-pressed="false">빠르게</button></span>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:12px">그래프를 드래그하거나 막대를 움직여 원하는 시점으로 이동할 수 있습니다. 파란 영역은 목표 범위입니다. 임시로 단일 모델(C, seed 0)과 환자 1명만 담았으며, 최종 모델이 확정되면 교체합니다.</p>
+</div></section>
+
+<section class="s" id="conclusion"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅴ</div><div><div class="ey">Conclusion</div><h2>결론</h2><p>종합, 한계, 다음 과제</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h4>다중 신호 환경 구축</h4><p>BIS·MAP·HR·SPI 시뮬레이터를 만들고 PPGA 예측 + HR 기반 HBI + 환자별 고정 정규화로 SPI 추정 오차를 줄였다(MAE 15.84, r=0.454).</p></div>
+    <div class="card"><span class="num">02</span><h4>정책 학습·검증</h4><p>C는 SPI·MAP에 반응하는 정책을 학습해 인계 직후 진통 유지는 개선했으나 BIS 유지에서는 BIS10을 넘지 못했다.</p></div>
+    <div class="card"><span class="num">03</span><h4>핵심 시사점</h4><p>SPI 벌점·관측 확대만으로는 SPI 유지율이 오르지 않았고 프로포폴 과투여가 따랐다. 진통은 레미펜타닐로 조절된다는 구조를 정책에 알려 줄 설계가 필요하다.</p></div>
+  </div>
+  <div class="nlab"><b>LIMIT</b><h3>한계</h3></div>
+  <div class="card"><ul class="pl">
+    <li>SPI 추정은 R²가 음수이고, 정규화 선정과 성능 평가가 같은 62명에서 이루어져 독립 환자 검증이 필요하다.</li>
+    <li>seed 간 편차가 크다(C의 dev BIS 유지율 0.66–0.87). 결론을 굳히려면 seed 5개 이상이 필요하다.</li>
+    <li>test는 한 모델 쌍(seed 0)만 평가했고 검정은 다중 비교 보정을 하지 않았다.</li>
+    <li>고정 학습률 PPO는 평탄 구간에서 성능이 오르내려 학습 중단 시점에 결과가 달라질 수 있다.</li>
+  </ul></div>
+  <div class="nlab"><b>NEXT</b><h3>향후 과제</h3></div>
+  <div class="card"><ul class="pl">
+    <li><b>모델 선택 규칙</b>: 체크포인트 선택 기준을 미리 정하고 최종 판단은 test로 한다.</li>
+    <li><b>학습 안정화</b>: 학습률 선형 감쇠 또는 <code>target_kl</code>.</li>
+    <li><b>SPI→프로포폴 억제</b>: 레미펜타닐 효과처 농도를 관측에 추가, BIS&lt;40 벌점 강화, 학습량 확대.</li>
+    <li><b>SPI 추정 개선</b>: 독립 환자 데이터로 추가 검증, 급변 구간 재현 향상.</li>
+  </ul></div>
+</div></section>
+
+<section class="s alt" id="refs"><div class="wrap">
+  <div class="sh"><div class="rn">Ⅵ</div><div><div class="ey">References</div><h2>참고문헌</h2></div></div>
+  <ol id="reflist" style="padding-left:24px;font-size:14.5px;color:var(--muted)"></ol>
+</div></section>
+
+<section class="s" id="appendix"><div class="wrap">
+  <div class="sh"><div class="rn">A</div><div><div class="ey">Appendix</div><h2>SPI 정규화 방식의 개선 및 선정 근거</h2></div></div>
+
+  <div class="nlab"><b>01</b><h3>기존 정규화의 한계</h3></div>
+  <p>초기 모델은 pyvital의 SPI 알고리즘(누적 히스토그램 + 정규분포 CDF)을 썼다. 약물 조건마다 히스토그램이 따로 갱신되면 PPGA 절대 크기가 달라도 비슷한 백분위로 바뀌고, CDF가 포화되면 민감도가 사라진다. 같은 환자에서 <b>주입 유지 / 주입 중단</b>을 비교했다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>항목</th><th>주입 유지</th><th>주입 중단</th></tr></thead>
+    <tbody>
+    <tr><td>PPGA</td><td>33.538</td><td>25.549</td></tr><tr><td>누적 히스토그램 백분위</td><td>34.707</td><td>35.216</td></tr><tr><td>Gaussian CDF 항</td><td>30.000</td><td>30.000</td></tr>
+    <tr><td>정규화 PPGA</td><td>54.295</td><td class="best">54.651</td></tr><tr><td>정규화 HBI</td><td>41.892</td><td>32.820</td></tr><tr><td>SPI</td><td>49.495</td><td>51.966</td></tr>
+    </tbody></table></div>
+  <p>주입 중단 시 PPGA는 약 23.8% 줄었지만 CDF 항은 30으로 포화되고 정규화 PPGA는 오히려 소폭 <b>증가</b>했다. 기존 방식은 약물 효과를 약화하거나 방향을 뒤집을 수 있다.</p>
+  <figure><img src="assets/fig3.png" alt="기존 SPI 정규화 과정 비교(Case 3732)" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-1. 약물 주입 조건에 따른 기존 정규화 단계별 비교 (Case 3732)</figcaption></figure>
+
+  <div class="nlab"><b>02</b><h3>고정 히스토그램 정규화</h3></div>
+  <p>주입 유지 조건의 초기 300초 PPGA 분포를 고정해 두 조건에 같은 기준을 적용했다. 세 사례의 두 조건 간 평균 SPI 차이가 <b>10.9 → 30.8</b>로 커졌다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Case</th><th>Adaptive Histogram</th><th>Fixed Histogram</th></tr></thead>
+    <tbody><tr><td>4050</td><td>8.198</td><td>42.086</td></tr><tr><td>345</td><td>6.346</td><td>10.567</td></tr><tr><td>4913</td><td>18.185</td><td>39.630</td></tr><tr><td><b>평균</b></td><td>10.910</td><td class="best">30.761</td></tr></tbody></table></div>
+  <div class="grid">
+    <figure style="margin:0"><img src="assets/fig1.png" alt="정규화 방식별 평균 SPI 차이" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-2a. 약물 조건 간 평균 SPI 차이</figcaption></figure>
+    <figure style="margin:0"><img src="assets/fig2.png" alt="사례별 SPI 비교" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-2b. 사례별 SPI (왼쪽 기존, 오른쪽 고정)</figcaption></figure>
+  </div>
+  <p>다만 PPGA가 초기 기준 분포를 벗어나면 극단값으로 포화되고, SPI 차이 증가가 곧 예측 정확도 향상을 뜻하지는 않는다.</p>
+
+  <div class="nlab"><b>03</b><h3>연속 함수 기반 고정 정규화 · 선정</h3></div>
+  <p>포화를 완화하려고 분포 전체 대신 <b>중앙값을 환자별 기준값</b>으로 두는 Continuous Fixed를 설계했다. 실제 환자 62명, 43,757개 관측값에서 세 방식을 비교했다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>지표</th><th>Adaptive Histogram</th><th>Fixed Histogram</th><th>Continuous Fixed</th></tr></thead>
+    <tbody>
+    <tr><td>MAE</td><td>17.586</td><td>17.695</td><td class="best">15.837</td></tr><tr><td>RMSE</td><td>21.043</td><td>21.328</td><td class="best">18.048</td></tr>
+    <tr><td>Pearson r</td><td>0.382</td><td>0.381</td><td class="best">0.454</td></tr><tr><td>R²</td><td>−2.511</td><td>−2.753</td><td class="best">−1.019</td></tr>
+    <tr><td>Bias</td><td>−5.795</td><td class="best">−0.881</td><td>−2.240</td></tr><tr><td>ΔSPI MAE</td><td>2.637</td><td>2.505</td><td class="best">2.247</td></tr>
+    </tbody></table></div>
+  <p>Continuous Fixed는 기존 방식 대비 MAE <b>−9.94%</b>, RMSE <b>−14.23%</b>, ΔSPI MAE −14.80%였다. 62명 중 39명에서 MAE가 줄었고, 환자 단위 paired bootstrap 평균 MAE 개선량의 95% 신뢰구간은 [0.785, 2.814]였다(Fixed Histogram은 [−1.147, 0.942]로 0 포함). 이에 따라 Continuous Fixed를 최종 방식으로 선정했다.</p>
+  <div class="callout"><b>한계</b> · 약물 투여 조건 비교는 Fixed Histogram 결과이며 최종 방식의 약물 반응을 직접 검증한 것은 아니다. 선정과 평가가 같은 환자 집합에서 이루어졌으므로 독립 환자 데이터로 추가 검증이 필요하다.</div>
+</div></section>
+</main>
+
+<style>
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;text-align:center}
+footer a{font-weight:700;text-decoration:none}
+.tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;z-index:60;opacity:0;white-space:nowrap}
+.lb{position:fixed;inset:0;background:rgba(11,23,48,.88);z-index:80;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:10px}
+.lb button{all:unset;position:absolute;right:20px;top:16px;color:#fff;font-size:26px;cursor:pointer}
+</style>
+<footer><div class="wrap">쏘마취 · 2026학년도 2학기 융합연구학점제 결과보고서 · 지도교수 심재금 · <a href="#top">맨 위로 ↑</a></div></footer>
+<div class="tip" id="tip"></div>
+<div class="lb" id="lb" role="dialog" aria-label="이미지 크게 보기"><button aria-label="닫기">✕</button><img alt=""></div>
+
+<script>
+const RP={"t":[0.17,0.33,0.5,0.67,0.83,1.0,1.17,1.33,1.5,1.67,1.83,2.0,2.17,2.33,2.5,2.67,2.83,3.0,3.17,3.33,3.5,3.67,3.83,4.0,4.17,4.33,4.5,4.67,4.83,5.0,5.17,5.33,5.5,5.67,5.83,6.0,6.17,6.33,6.5,6.67,6.83,7.0,7.17,7.33,7.5,7.67,7.83,8.0,8.17,8.33,8.5,8.67,8.83,9.0,9.17,9.33,9.5,9.67,9.83,10.0,10.17,10.33,10.5,10.67,10.83,11.0,11.17,11.33,11.5,11.67,11.83,12.0,12.17,12.33,12.5,12.67,12.83,13.0,13.17,13.33,13.5,13.67,13.83,14.0,14.17,14.33,14.5,14.67,14.83,15.0,15.17,15.33,15.5,15.67,15.83,16.0,16.17,16.33,16.5,16.67,16.83,17.0,17.17,17.33,17.5,17.67,17.83,18.0,18.17,18.33,18.5,18.67,18.83,19.0,19.17,19.33,19.5,19.67,19.83,20.0,20.17,20.33,20.5,20.67,20.83,21.0,21.17,21.33,21.5,21.67,21.83,22.0,22.17,22.33,22.5,22.67,22.83,23.0,23.17,23.33,23.5,23.67,23.83,24.0,24.17,24.33,24.5,24.67,24.83,25.0,25.17,25.33,25.5,25.67,25.83,26.0,26.17,26.33,26.5,26.67,26.83,27.0,27.17,27.33,27.5,27.67,27.83,28.0,28.17,28.33,28.5,28.67,28.83,29.0,29.17,29.33,29.5,29.67,29.83,30.0,30.17,30.33,30.5,30.67,30.83,31.0,31.17,31.33,31.5,31.67,31.83,32.0,32.17,32.33,32.5,32.67,32.83,33.0,33.17,33.33,33.5,33.67,33.83,34.0,34.17,34.33,34.5,34.67,34.83,35.0,35.17,35.33,35.5,35.67,35.83,36.0,36.17,36.33,36.5,36.67,36.83,37.0,37.17,37.33,37.5,37.67,37.83,38.0,38.17,38.33,38.5,38.67,38.83,39.0,39.17,39.33,39.5,39.67,39.83,40.0,40.17,40.33,40.5,40.67,40.83,41.0,41.17,41.33,41.5,41.67,41.83,42.0,42.17,42.33,42.5,42.67,42.83],"bis":[29.71,30.83,31.57,31.29,31.18,28.62,28.08,30.92,30.06,27.91,29.8,30.83,30.96,31.02,31.17,31.01,27.34,28.22,25.84,28.43,29.81,29.25,31.35,34.71,31.57,31.07,35.85,35.46,34.0,32.34,37.72,41.88,38.3,33.62,31.58,30.99,31.48,32.56,32.65,32.78,32.97,31.09,29.81,28.43,31.39,37.13,36.07,34.12,34.58,39.82,40.35,39.13,38.38,40.18,41.65,39.41,40.41,41.21,39.95,39.46,39.55,39.66,41.87,43.17,41.4,39.24,37.58,38.86,38.31,35.63,39.69,42.06,42.73,42.34,40.21,40.11,41.08,41.71,39.5,38.84,38.13,38.04,40.48,40.99,41.03,39.69,35.74,35.0,41.18,41.58,39.55,39.94,42.2,43.26,42.4,45.4,48.94,47.39,45.48,42.66,37.68,38.82,39.57,39.32,39.26,36.74,36.23,39.11,38.29,36.22,38.2,39.31,39.51,39.6,39.75,39.59,37.47,38.16,39.71,39.83,39.95,40.07,40.19,40.48,40.65,40.91,41.25,41.27,37.01,38.44,41.68,42.33,41.93,41.86,42.7,34.32,37.34,38.75,41.97,42.6,42.17,42.1,42.99,35.09,37.44,42.51,42.6,42.54,43.09,43.28,43.26,42.78,42.34,42.34,46.14,47.11,44.48,42.07,47.21,52.12,52.2,46.4,40.06,43.32,44.1,43.43,37.42,39.71,40.27,42.1,42.61,43.61,40.04,38.92,39.03,40.06,43.26,45.35,46.0,46.2,44.77,43.42,42.83,44.7,45.68,41.21,40.19,43.48,44.45,44.12,43.7,39.84,38.51,41.86,44.91,44.37,45.36,45.23,46.06,38.11,40.4,45.39,45.36,45.19,45.63,45.7,45.56,44.97,44.44,44.36,48.08,49.06,46.52,44.19,49.4,54.38,54.55,48.77,42.42,45.68,46.47,45.82,39.83,42.16,42.77,44.65,45.2,46.24,42.72,41.61,41.71,42.75,45.96,48.06,48.71,48.87,47.36,45.96,45.35,47.2,48.17,43.72,42.76,46.07,47.03,46.68,46.24,42.37,41.03,44.37,47.41,46.86,41.96,43.63,47.56,49.31,47.98],"spi":[36.4,40.05,37.64,38.28,41.79,41.23,43.83,40.84,43.94,47.78,42.96,46.5,50.71,44.14,40.4,46.54,54.13,57.15,57.43,58.39,57.41,58.24,58.6,57.91,58.13,58.57,58.11,58.25,58.54,58.17,56.32,56.95,56.87,56.56,56.96,58.21,58.97,59.12,59.27,59.13,58.72,58.78,58.43,58.31,58.42,57.94,57.57,57.61,54.88,55.99,56.23,56.93,56.76,55.34,56.3,53.66,52.73,56.36,57.46,55.97,56.29,56.28,55.42,54.59,57.24,56.89,57.22,57.81,58.9,56.41,56.14,56.03,54.66,52.18,51.9,55.34,56.07,55.69,54.11,52.85,52.95,49.95,54.2,57.23,55.38,50.47,50.09,50.76,47.8,47.38,48.06,48.88,49.49,49.29,48.11,46.01,47.16,45.07,44.76,46.5,48.94,48.19,46.28,46.23,47.95,47.58,48.65,46.94,48.05,50.03,46.96,48.97,50.91,46.62,44.61,47.62,51.85,50.83,47.24,45.35,46.24,46.11,45.15,46.53,45.37,44.18,44.7,44.8,44.33,44.53,46.82,46.74,42.72,41.91,42.78,41.77,43.53,45.17,47.3,46.78,42.58,41.89,42.8,41.79,43.42,42.38,45.39,44.86,41.4,40.36,45.28,56.06,55.27,47.7,42.13,40.79,42.66,45.22,45.53,46.59,44.73,43.83,42.64,41.53,41.34,40.74,40.89,40.73,42.12,45.78,46.64,44.06,42.52,41.12,40.57,45.31,48.25,45.99,43.42,42.5,41.81,40.94,40.81,40.67,41.0,41.73,43.02,43.1,41.99,41.45,41.25,40.69,40.5,42.5,42.78,43.72,44.11,43.36,42.67,41.46,42.56,42.08,44.28,43.76,40.69,39.74,44.17,54.84,53.94,47.17,41.93,40.72,42.86,45.08,45.46,45.93,44.17,43.78,42.79,41.83,41.69,41.05,41.15,40.99,42.15,45.27,46.31,44.16,42.74,41.18,40.47,44.66,47.36,45.68,43.5,42.73,41.98,40.84,40.64,40.38,40.83,41.84,43.04,43.18,42.16,41.5,41.08,40.32,40.08,42.09,42.57,43.25,43.58,42.8,42.17,42.09,42.78],"map":[71.63,71.07,71.76,73.07,73.82,74.79,75.19,76.6,76.83,77.08,78.94,80.0,79.48,80.96,82.24,83.73,83.69,82.39,82.7,82.0,82.3,81.79,81.89,81.58,81.46,81.94,82.82,82.29,81.55,81.21,82.27,81.91,82.54,83.36,82.57,82.78,86.0,86.61,86.02,86.23,86.84,86.44,85.64,85.85,86.05,86.24,86.23,86.01,86.99,86.56,86.12,85.67,85.0,85.32,83.64,84.14,84.63,84.12,83.8,84.06,84.13,83.19,82.65,83.91,83.35,82.99,84.22,84.26,83.1,82.54,83.18,83.24,82.68,82.71,82.9,82.45,82.37,83.07,82.74,83.19,82.04,84.28,84.73,84.16,82.19,82.41,82.82,81.85,82.53,82.75,82.8,83.63,83.67,83.49,82.31,82.92,82.52,83.9,85.05,85.19,85.72,85.07,85.64,86.82,87.41,88.21,88.42,89.64,89.67,89.71,91.35,92.19,91.43,92.67,93.71,94.94,94.57,94.79,93.82,94.45,94.67,94.09,94.91,94.32,95.73,96.14,96.14,94.74,97.13,98.33,96.93,94.53,96.92,97.11,96.09,97.06,97.11,98.3,96.91,94.5,96.89,97.07,96.05,97.01,96.19,97.78,96.77,94.36,97.73,100.7,100.86,100.81,101.14,99.66,99.57,104.48,105.17,104.44,104.72,103.38,104.01,103.0,103.23,101.73,101.28,102.17,101.39,102.78,104.33,103.87,104.2,102.53,100.27,101.61,106.17,105.54,103.93,103.11,105.67,105.83,103.36,105.69,104.82,105.95,106.49,106.82,104.15,102.49,103.64,102.79,98.94,101.49,105.45,103.03,102.42,101.81,92.84,93.0,91.96,92.92,92.09,93.68,92.67,90.26,93.65,96.63,96.81,96.78,97.13,95.68,95.63,100.58,101.31,100.62,100.94,99.64,100.32,99.35,99.63,98.17,97.75,98.67,97.93,99.34,100.92,100.48,100.83,99.18,96.94,98.29,102.87,102.26,100.65,99.84,102.42,102.58,100.12,102.45,101.58,102.71,103.25,103.58,100.9,99.24,100.39,99.53,95.67,98.22,102.17,99.74,99.12,98.5,99.07,98.25,97.26,98.0,89.4],"hr":[56.6,56.02,56.44,57.26,56.5,57.54,55.98,57.63,57.88,55.93,58.18,58.04,55.69,55.95,57.8,59.06,59.18,59.05,59.92,58.98,60.45,60.11,59.57,60.24,60.7,60.15,60.81,61.47,60.92,59.57,61.23,60.08,60.32,60.36,61.4,62.44,63.28,63.12,62.08,61.44,62.61,61.52,61.79,62.28,61.64,61.9,62.16,59.9,62.33,61.36,62.19,61.62,61.04,62.26,59.68,60.49,62.51,61.72,61.33,61.73,61.54,61.35,60.95,62.76,61.36,62.16,61.96,62.76,61.16,61.96,61.56,61.37,60.17,60.77,62.15,61.52,61.68,61.23,60.98,61.31,59.04,62.37,61.9,61.43,59.15,60.67,60.58,58.5,59.64,59.42,60.01,60.0,59.82,59.18,58.16,59.75,57.33,58.7,59.07,60.04,59.02,58.38,58.75,59.53,58.71,59.69,58.08,59.66,59.85,57.84,60.03,59.82,57.41,57.61,59.4,60.59,59.22,58.17,57.76,58.75,58.14,57.73,58.92,57.51,57.5,57.88,57.67,57.46,57.64,58.83,58.07,55.2,56.99,57.17,55.76,57.74,57.58,58.76,58.01,55.14,56.92,57.11,55.69,57.67,55.66,58.64,57.03,53.22,54.2,58.38,63.97,59.25,57.44,51.09,54.27,57.24,57.61,57.37,58.02,56.5,57.26,56.01,55.77,55.83,54.49,55.74,54.57,56.57,57.97,57.56,56.14,56.12,53.71,52.29,58.28,57.88,56.74,55.87,55.86,55.05,50.63,54.02,46.2,54.39,55.37,56.15,55.74,54.52,54.51,54.3,50.29,52.87,56.27,54.86,56.46,56.05,55.82,56.0,54.59,56.57,54.55,57.54,55.93,52.12,53.11,57.3,62.88,58.07,56.33,50.03,53.21,56.19,56.57,56.34,56.96,55.48,56.25,55.0,54.78,54.84,53.51,54.77,53.6,55.61,57.01,56.6,55.19,55.18,52.76,51.35,57.35,56.94,55.78,54.94,54.93,54.12,49.7,53.09,45.27,53.45,54.44,55.22,54.8,53.59,53.58,53.36,49.35,51.93,55.32,53.92,55.42,55.1,54.5,53.89,54.17,54.89,54.83],"prop":[60.02,54.12,52.67,51.57,52.05,54.0,53.6,55.23,53.28,55.64,57.51,55.0,58.06,59.85,56.44,55.21,58.79,62.7,64.15,64.34,64.86,64.12,64.6,64.88,64.66,64.36,64.69,65.05,65.03,64.83,64.54,64.12,66.19,65.22,64.55,64.06,64.58,65.91,66.58,66.79,66.93,66.79,66.79,65.78,65.59,65.86,66.38,66.15,66.15,64.52,66.72,66.64,66.89,66.27,65.85,67.14,64.59,64.48,66.83,66.79,65.89,66.36,66.07,66.17,66.5,67.81,66.16,66.08,66.39,66.95,64.26,65.6,66.34,66.56,65.08,64.08,65.9,66.26,66.88,65.37,64.51,64.42,62.54,66.65,68.07,66.67,63.12,62.16,62.0,61.87,62.55,62.0,62.83,64.1,64.81,63.76,63.91,67.03,65.23,64.52,63.59,63.21,62.57,62.39,62.72,64.1,63.16,64.18,63.91,64.77,65.32,64.22,66.75,67.75,65.94,64.96,66.85,68.53,68.06,66.7,65.89,66.8,66.57,66.25,67.35,67.1,67.05,66.87,66.36,65.25,65.99,68.37,68.3,66.59,66.48,67.09,63.56,65.0,66.44,69.63,69.49,67.79,67.71,68.38,64.79,65.98,67.41,69.96,69.13,68.94,69.12,71.55,77.82,76.9,73.91,72.98,74.6,74.37,73.66,76.73,81.66,81.61,76.9,71.38,71.05,71.46,70.99,68.17,68.53,70.54,73.65,74.76,73.68,70.73,69.76,68.97,72.08,74.45,74.75,75.33,75.61,73.65,72.33,73.0,73.01,73.95,71.8,71.04,72.02,72.82,72.37,71.36,69.25,69.06,71.13,72.58,73.13,70.46,69.46,69.55,64.91,65.92,68.0,70.04,69.45,69.67,69.8,71.5,77.57,76.59,74.32,73.61,75.34,75.34,74.38,77.84,82.81,83.24,78.62,72.96,72.94,73.58,73.04,69.35,69.66,71.21,74.07,75.51,74.75,71.14,69.92,70.03,73.0,75.65,76.49,77.99,78.48,77.08,75.53,76.22,76.18,77.32,74.91,73.47,74.78,75.68,75.18,74.24,71.63,71.15,73.47,75.3,75.68,73.75,73.76,75.74,77.64],"remi":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.0,0.0,0.02,0.05,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.01,0.0,0.0,0.04,0.04,0.03,0.03,0.04,0.05,0.03,0.04,0.05,0.04,0.03,0.04,0.03,0.05,0.06,0.05,0.03,0.03,0.03,0.03,0.01,0.04,0.05,0.06,0.05,0.04,0.04,0.05,0.05,0.03,0.03,0.02,0.02,0.05,0.05,0.04,0.03,0.01,0.0,0.04,0.04,0.03,0.03,0.05,0.06,0.05,0.07,0.11,0.09,0.08,0.06,0.02,0.03,0.03,0.03,0.03,0.02,0.01,0.03,0.03,0.01,0.03,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.04,0.04,0.04,0.04,0.04,0.05,0.05,0.05,0.05,0.05,0.02,0.04,0.06,0.06,0.06,0.06,0.06,0.01,0.03,0.04,0.06,0.06,0.06,0.06,0.07,0.01,0.02,0.07,0.07,0.06,0.07,0.08,0.09,0.09,0.08,0.06,0.1,0.13,0.1,0.08,0.13,0.19,0.19,0.12,0.05,0.08,0.08,0.08,0.03,0.05,0.06,0.08,0.08,0.09,0.05,0.04,0.05,0.06,0.09,0.1,0.12,0.12,0.09,0.09,0.07,0.1,0.11,0.07,0.06,0.08,0.09,0.09,0.07,0.05,0.05,0.07,0.1,0.09,0.09,0.09,0.09,0.03,0.04,0.09,0.09,0.08,0.09,0.1,0.11,0.1,0.09,0.08,0.11,0.14,0.12,0.09,0.15,0.21,0.22,0.14,0.07,0.1,0.11,0.1,0.05,0.07,0.08,0.1,0.1,0.11,0.07,0.06,0.08,0.09,0.11,0.13,0.15,0.15,0.12,0.11,0.09,0.13,0.14,0.1,0.08,0.11,0.12,0.12,0.1,0.07,0.07,0.1,0.13,0.12,0.08,0.09,0.13,0.15]};
+const NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const showTip=(e,t)=>{tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-220)+'px';tip.style.top=(e.clientY+14)+'px'},hideTip=()=>tip.style.opacity=0;
+const BLUE='#245ce8';
+
+/* bar charts */
+function barPanels(host,panels,series,fmt){
+  host.innerHTML='';
+  const leg=document.createElement('div');leg.style.cssText='display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin-bottom:12px;font-weight:700';
+  series.forEach(s=>leg.insertAdjacentHTML('beforeend',`<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:${s.c}"></i>${s.n}</span>`));
+  host.appendChild(leg);
+  const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px';host.appendChild(g);
+  panels.forEach(p=>{
+    const W=260,H=180,m={t:22,b:26,l:6,r:6},max=p.max,bw=(W-m.l-m.r)/p.v.length;
+    const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':p.t});
+    el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'#e4e8ef'},svg);
+    p.v.forEach((v,i)=>{
+      const h=(H-m.t-m.b)*v/max,x=m.l+i*bw+bw*.14,y=H-m.b-h;
+      const r=el('rect',{x,y,width:bw*.72,height:h,rx:4,fill:series[i].c},svg);
+      r.addEventListener('mousemove',e=>showTip(e,`${series[i].n} · ${p.t}: ${fmt(v)}`));r.addEventListener('mouseleave',hideTip);
+      el('text',{x:x+bw*.36,y:y-5,'text-anchor':'middle','font-size':11.5,'font-weight':800,fill:'#101828'},svg).textContent=fmt(v);
+      el('text',{x:x+bw*.36,y:H-9,'text-anchor':'middle','font-size':10.5,fill:'#5b6678'},svg).textContent=series[i].s;
+    });
+    const w=document.createElement('div');w.innerHTML=`<div style="font-weight:800;font-size:14.5px">${p.t}</div><div style="font-size:12.5px;color:#5b6678;margin-bottom:2px">${p.d}</div>`;w.appendChild(svg);g.appendChild(w);
+  });
+}
+const f2=v=>v>=10?v.toFixed(1):v.toFixed(2);
+barPanels(document.getElementById('chart-dev'),[
+  {t:'BIS 40–60 유지율',d:'높을수록 좋음',v:[.55,.79,.59,.69,.72],max:1},
+  {t:'BIS<40 시간 비율',d:'낮을수록 좋음',v:[.45,.21,.41,.31,.28],max:1},
+  {t:'SPI 25–50 유지율',d:'높을수록 좋음',v:[.73,.75,.79,.72,.74],max:1},
+  {t:'평균 프로포폴',d:'µg/kg/min',v:[123,82.7,90.6,101,86.5],max:150}
+],[{n:'인계 유지',s:'hold',c:'#c3cbd9'},{n:'BIS10 (기준)',s:'BIS10',c:'#0b1730'},{n:'E123',s:'E123',c:'#f2b441'},{n:'A',s:'A',c:'#29b5a3'},{n:'C (제안)',s:'C',c:BLUE}],f2);
+barPanels(document.getElementById('chart-test'),[
+  {t:'BIS 40–60 유지율',d:'높을수록 좋음',v:[.379,.833,.753],max:1},
+  {t:'BIS<40 시간 비율',d:'낮을수록 좋음',v:[.488,.093,.247],max:1},
+  {t:'SPI 25–50 유지율',d:'높을수록 좋음',v:[.726,.722,.726],max:1},
+  {t:'첫 5분 SPI>50 (분)',d:'낮을수록 좋음',v:[2.08,2.33,2.08],max:3.5}
+],[{n:'인계 유지',s:'hold',c:'#c3cbd9'},{n:'BIS10 (기준)',s:'BIS10',c:'#0b1730'},{n:'C (제안)',s:'C',c:BLUE}],v=>v.toFixed(2));
+
+/* replay */
+(function(){
+  const N=RP.t.length,$=id=>document.getElementById(id);
+  const PH=[
+    {k:'bis',t:'BIS',lo:0,hi:100,band:[40,60]},{k:'spi',t:'SPI',lo:0,hi:100,band:[25,50]},
+    {k:'map',t:'MAP (mmHg)',lo:40,hi:140,band:[65,100]},{k:'prop',t:'프로포폴 (µg/kg/min)',lo:0,hi:200},{k:'remi',t:'레미펜타닐 (µg/kg/min)',lo:0,hi:0.6}
+  ];
+  const W=900,PHt=84,gap=26,m={l:46,r:12,t:6,b:22},H=m.t+PH.length*(PHt+gap)-gap+m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'환자 궤적 리플레이'});
+  $('rp').appendChild(svg);
+  const tmax=RP.t[N-1],X=t=>m.l+(W-m.l-m.r)*t/tmax;
+  const full=[],prog=[],dots=[];
+  PH.forEach((p,i)=>{
+    const y0=m.t+i*(PHt+gap),Y=v=>y0+PHt-PHt*(Math.min(Math.max(v,p.lo),p.hi)-p.lo)/(p.hi-p.lo);p.Y=Y;
+    el('rect',{x:m.l,y:y0,width:W-m.l-m.r,height:PHt,fill:'#0f1f42',stroke:'#1f3566',rx:6},svg);
+    if(p.band)el('rect',{x:m.l,y:Y(p.band[1]),width:W-m.l-m.r,height:Y(p.band[0])-Y(p.band[1]),fill:'#4f86ff',opacity:.18},svg);
+    el('text',{x:m.l+8,y:y0+15,'font-size':11.5,'font-weight':700,fill:'#9db0d4'},svg).textContent=p.t;
+    [p.lo,p.hi].forEach(v=>el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':10.5,fill:'#7d90b5'},svg).textContent=+v.toFixed(1));
+    const d=RP[p.k].map((v,j)=>(j?'L':'M')+X(RP.t[j]).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+    el('path',{d,fill:'none',stroke:'#3b5185','stroke-width':1.2},svg);
+    prog.push(el('path',{d:'',fill:'none',stroke:'#8fb0ff','stroke-width':2.2,'stroke-linejoin':'round'},svg));
+    dots.push(el('circle',{r:4.5,fill:'#fff',stroke:'#245ce8','stroke-width':2},svg));
+  });
+  const yb=H-6;for(let t=0;t<=Math.floor(tmax);t+=10)el('text',{x:X(t),y:yb,'text-anchor':'middle','font-size':10.5,fill:'#7d90b5'},svg).textContent=t+'분';
+  const cur=el('line',{y1:m.t,y2:H-m.b,stroke:'#fff','stroke-width':1.2,opacity:.7},svg);
+
+  let pos=0,playing=false,speed=2,last=0,started=false;
+  const mmss=t=>{const s=Math.round(t*60);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  const stat=(v,lo,hi,lowT,okT,highT,id)=>{const e=$(id);let c,t;if(v<lo){c='s-warn';t=lowT}else if(v>hi){c='s-warn';t=highT}else{c='s-ok';t=okT}e.className='s '+c;e.textContent=t};
+  function render(){
+    const i=Math.min(N-1,Math.floor(pos));
+    PH.forEach((p,k)=>{
+      prog[k].setAttribute('d',RP[p.k].slice(0,i+1).map((v,j)=>(j?'L':'M')+X(RP.t[j]).toFixed(1)+' '+p.Y(v).toFixed(1)).join(''));
+      dots[k].setAttribute('cx',X(RP.t[i]));dots[k].setAttribute('cy',p.Y(RP[p.k][i]));
+    });
+    cur.setAttribute('x1',X(RP.t[i]));cur.setAttribute('x2',X(RP.t[i]));
+    const b=RP.bis[i],s=RP.spi[i],mp=RP.map[i],h=RP.hr[i];
+    $('vBis').textContent=b.toFixed(1);$('vSpi').textContent=s.toFixed(0);$('vMap').textContent=mp.toFixed(0);$('vHr').textContent=h.toFixed(0);
+    stat(b,40,60,'목표보다 낮음','목표 범위','목표보다 높음','sBis');
+    stat(s,25,50,'목표보다 낮음','목표 범위','자극 반응 큼','sSpi');
+    stat(mp,65,100,'저혈압','목표 범위','목표보다 높음','sMap');
+    stat(h,50,100,'서맥 경계','목표 범위','빠름','sHr');
+    $('pPropV').textContent=RP.prop[i].toFixed(0)+' µg/kg/min';$('pPropB').style.width=(RP.prop[i]/200*100)+'%';
+    $('pRemiV').textContent=RP.remi[i].toFixed(2)+' µg/kg/min';$('pRemiB').style.width=Math.min(100,RP.remi[i]/0.6*100)+'%';
+    const n=i+1,ib=RP.bis.slice(0,n).filter(v=>v>=40&&v<=60).length/n,is=RP.spi.slice(0,n).filter(v=>v>=25&&v<=50).length/n;
+    $('live').innerHTML=`지금까지 BIS 40–60 유지 <b style="color:#fff">${(ib*100).toFixed(0)}%</b> · SPI 25–50 유지 <b style="color:#fff">${(is*100).toFixed(0)}%</b>`;
+    $('scrub').value=i;$('tm').textContent=mmss(RP.t[i])+' / '+mmss(tmax);
+  }
+  function setPlay(on){playing=on;$('play').textContent=on?'❚❚':'▶';$('play').setAttribute('aria-label',on?'일시정지':'재생');if(on){if(pos>=N-1)pos=0;last=performance.now();requestAnimationFrame(tick)}}
+  function tick(now){if(!playing)return;pos+=Math.max(0,now-last)/1000*speed*4;last=Math.max(now,last);if(pos>=N-1){pos=N-1;render();setPlay(false);return}render();requestAnimationFrame(tick)}
+  $('scrub').max=N-1;
+  $('scrub').addEventListener('input',e=>{pos=+e.target.value;setPlay(false);render()});
+  $('play').onclick=()=>setPlay(!playing);
+  document.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const seek=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,f=Math.min(1,Math.max(0,(x-m.l)/(W-m.l-m.r)));pos=Math.round(f*(N-1));setPlay(false);render()};
+  let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);seek(e)});svg.addEventListener('pointermove',e=>{if(drag)seek(e)});svg.addEventListener('pointerup',()=>drag=false);
+  document.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key===' '&&document.querySelector('#replay').getBoundingClientRect().top<innerHeight*.6&&document.querySelector('#replay').getBoundingClientRect().bottom>200){e.preventDefault();setPlay(!playing)}});
+  render();
+  const noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!noMotion)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;setTimeout(()=>setPlay(true),400);o.disconnect()}},{threshold:.45}).observe($('rp'));
+})();
+
+/* lightbox */
+(function(){
+  const lb=document.getElementById('lb'),im=lb.querySelector('img');
+  document.querySelectorAll('img[data-zoom]').forEach(i=>i.addEventListener('click',()=>{im.src=i.src;im.alt=i.alt;lb.classList.add('on')}));
+  lb.onclick=()=>lb.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+})();
+
+const REFS=[
+["Eleveld DJ, Colin P, Absalom AR, et al.","Pharmacokinetic–pharmacodynamic model for propofol for broad application in anaesthesia and sedation.","Br J Anaesth 2018;120(5):942–959","10.1016/j.bja.2018.01.018"],
+["Hawthorne C, Shaw M, Campbell R, et al.","Clinical validation of the covariates pharmacokinetic model for propofol in an adult population.","Drugs R D 2022;22(4):289–300","10.1007/s40268-022-00404-4"],
+["Pasin L, Nardelli P, Pintaudi M, et al.","Closed-loop delivery systems versus manually controlled administration of total IV anesthesia: a meta-analysis of randomized clinical trials.","Anesth Analg 2017;124(2):456–464","10.1213/ANE.0000000000001394"],
+["Joosten A, Rinehart J, Bardaji A, et al.","Anesthetic management using multiple closed-loop systems and delayed neurocognitive recovery: a randomized controlled trial.","Anesthesiology 2020;132(2):253–266","10.1097/ALN.0000000000003014"],
+["Salmasi V, Maheshwari K, Yang D, et al.","Relationship between intraoperative hypotension, defined by either reduction from baseline or absolute thresholds, and acute kidney and myocardial injury after noncardiac surgery.","Anesthesiology 2017;126(1):47–65","10.1097/ALN.0000000000001432"],
+["Saugel B, Fletcher N, Gan TJ, et al.","PeriOperative Quality Initiative (POQI) international consensus statement on perioperative arterial pressure management.","Br J Anaesth 2024;133(2):264–276","10.1016/j.bja.2024.04.046"],
+["Huiku M, Uutela K, van Gils M, et al.","Assessment of surgical stress during general anaesthesia.","Br J Anaesth 2007;98(4):447–455","10.1093/bja/aem004"],
+["Nagata O, Matsuki Y, Matsuda S, et al.","Anesthesia management via an automated control system for propofol, remifentanil, and rocuronium compared to management by anesthesiologists.","J Clin Med 2023;12(20):6611","10.3390/jcm12206611"],
+["Moore BL, Doufas AG, Pyeatt LD.","Reinforcement learning: a novel method for optimal control of propofol-induced hypnosis.","Anesth Analg 2011;112(2):360–367","10.1213/ANE.0b013e31820334a7"],
+["Padmanabhan R, Meskin N, Haddad WM.","Closed-loop control of anesthesia and mean arterial pressure using reinforcement learning.","Biomed Signal Process Control 2015;22:54–64","10.1016/j.bspc.2015.05.013"],
+["Yun WJ, Shin M, Jung S, et al.","Deep reinforcement learning-based propofol infusion control for anesthesia: a feasibility study with a 3000-subject dataset.","Comput Biol Med 2023;156:106739","10.1016/j.compbiomed.2023.106739"],
+["Cai X, Chen J, Zhu Y, et al.","Towards real-world applications of personalized anesthesia using policy constraint Q learning for propofol infusion control.","IEEE J Biomed Health Inform 2024;28(1):459–469","10.1109/JBHI.2023.3321099"],
+["Tu Z, Jeffries S, Pelletier E, et al.","Deep reinforcement learning for multi-targets propofol dosing.","J Clin Monit Comput 2025;39(3):613–623","10.1007/s10877-025-01269-z"],
+["Li H, Yu Y, Shi S, et al.","Value decomposition-based multi-agent learning for anesthetics collaborative control.","IEEE J Biomed Health Inform 2026;30(3):2167–2180","10.1109/JBHI.2025.3599210"],
+["Aubouin-Pairault B, Fiacchini M, Dang T.","Online identification of pharmacodynamic parameters for closed-loop anesthesia with model predictive control.","Comput Chem Eng 2024;191:108837","10.1016/j.compchemeng.2024.108837"],
+["Malagutti N, McGinness G, Nithyanandam DA.","Real-time personalised pharmacokinetic-pharmacodynamic modelling in propofol anesthesia through Bayesian inference.","Proc 45th Annu Int Conf IEEE EMBC 2023","10.1109/EMBC40787.2023.10339991"],
+["Gottesman O, Johansson F, Komorowski M, et al.","Guidelines for reinforcement learning in healthcare.","Nat Med 2019;25(1):16–18","10.1038/s41591-018-0310-5"],
+["Hosseinirad S, Merlo M, Trovò F, et al.","AReS: a patient simulator to facilitate testing of automated anesthesia.","Comput Methods Programs Biomed 2025;269:108901","10.1016/j.cmpb.2025.108901"],
+["Su H, Eleveld DJ, Struys MMRF, et al.","Mechanism-based pharmacodynamic model for propofol haemodynamic effects in healthy volunteers.","Br J Anaesth 2022;128(5):806–816","10.1016/j.bja.2022.01.022"],
+["Su H, Koomen JV, Eleveld DJ, et al.","Pharmacodynamic mechanism-based interaction model for the haemodynamic effects of remifentanil and propofol in healthy volunteers.","Br J Anaesth 2023;131(2):222–233","10.1016/j.bja.2023.04.043"],
+["Garraza-Obaldia M, Jaramillo S, Parra-Guillen ZP, et al.","Pharmacodynamic model of the hemodynamic effects of propofol and remifentanil and their interaction with noxious stimulation.","Pharmaceutics 2024;16(12):1615","10.3390/pharmaceutics16121615"],
+["Fregolent M, Schiavo M, Latronico N, et al.","Blending physics and data to model hemodynamic effects under general anesthesia.","IFAC-PapersOnLine 2025;59(6):79–84","10.1016/j.ifacol.2025.07.125"],
+["Schnider TW, Minto CF, Luginbühl M, et al.","The drug titration paradox: more drug does not correlate with more effect in individual clinical data.","Br J Anaesth 2022;129(6):861–867","10.1016/j.bja.2022.05.036"],
+["Lee HC, Park Y, Yoon SB, et al.","VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients.","Sci Data 2022;9:279","10.1038/s41597-022-01411-5"],
+["Struys MMRF, Vanpeteghem C, Huiku M, et al.","Changes in a surgical stress index in response to standardized pain stimuli during propofol–remifentanil infusion.","Br J Anaesth 2007;99(3):359–367","10.1093/bja/aem173"],
+["Bergmann I, Göhner A, Crozier TA, et al.","Surgical pleth index-guided remifentanil administration reduces remifentanil and propofol consumption and shortens recovery times in outpatient anaesthesia.","Br J Anaesth 2013;110(4):622–628","10.1093/bja/aes426"],
+["Hung SC, Hsu WT, Fu CL, et al.","Does surgical plethysmographic index-guided analgesia affect opioid requirement and extubation time? A systematic review and meta-analysis.","J Anesth 2022;36(5):612–622","10.1007/s00540-022-03094-z"],
+["Oh SK, Won YJ, Lim BG.","Surgical pleth index monitoring in perioperative pain management: usefulness and limitations.","Korean J Anesthesiol 2024;77(1):31–45","10.4097/kja.23158"],
+["Lee HC, Ryu HG, Chung EJ, et al.","Prediction of bispectral index during target-controlled infusion of propofol and remifentanil: a deep learning approach.","Anesthesiology 2018;128(3):492–501","10.1097/ALN.0000000000001892"],
+["Hureau M, Caillau E, Labreuche J, et al.","Clinical efficacy and safety of automatic remifentanil administration based on Analgesia Nociception Index monitoring during burn surgery under propofol anesthesia: a randomized controlled clinical trial.","PLoS One 2025;20(5):e0322384","10.1371/journal.pone.0322384"]
+];
+document.getElementById('reflist').innerHTML=REFS.map(r=>`<li style="margin-bottom:8px">${r[0]} “${r[1]}” <i>${r[2]}</i>. <a href="https://doi.org/${r[3]}" target="_blank" rel="noopener">doi:${r[3]}</a></li>`).join('');
+
+/* nav highlight */
+const links=[...document.querySelectorAll('header.nav a.l')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.s').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
