@@ -66,6 +66,151 @@ header.nav a.l:hover,header.nav a.l.on{color:var(--blue)}
 .heroimg .tag{position:absolute;left:22px;top:14px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
 .heroimg .tag2{position:absolute;right:22px;top:14px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
 .heroimg img{display:block;width:100%;height:auto;margin-top:18px}
+/* Research achievement */
+
+.heroimg.achievement {
+  padding: 48px 26px 26px;
+}
+
+.award-main {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.award-symbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 190px;
+  padding: 22px 12px;
+  background: var(--blue-l);
+  color: var(--blue);
+  border-radius: 14px;
+}
+
+.award-symbol strong {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -.05em;
+}
+
+.award-symbol span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+.award-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.award-info h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -.04em;
+  color: var(--navy);
+}
+
+.award-info h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.award-date {
+  margin: 6px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.award-description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.award-paper {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.paper-title {
+  font-size: clamp(17px, 2.2vw, 21px);
+  line-height: 1.6;
+  font-weight: 750;
+  color: var(--navy);
+  letter-spacing: -.025em;
+  margin: 0 0 10px;
+}
+
+.paper-authors {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.award-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.award-links .btn {
+  font-size: 13px;
+  padding: 10px 16px;
+  transition: background .2s, border-color .2s;
+}
+
+.award-links .btn:not(.p):hover {
+  background: var(--blue-l);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .heroimg.achievement {
+    padding: 44px 18px 20px;
+  }
+
+  .award-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .award-symbol {
+    min-height: 140px;
+  }
+
+  .award-symbol strong {
+    font-size: 32px;
+  }
+
+  .award-links .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .heroimg.achievement .tag,
+  .heroimg.achievement .tag2 {
+    font-size: 10px;
+  }
+}
 </style>
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
