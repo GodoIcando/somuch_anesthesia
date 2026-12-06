@@ -1,0 +1,80 @@
+{
+  "split": "test",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "models": {
+    "C-s0": "models/C-s0/final_model.zip",
+    "BIS10-s0": "models/BIS10-s0/final_model.zip"
+  },
+  "baselines": [
+    "hold_handoff",
+    "drugs_off"
+  ],
+  "model_settings": {
+    "hold_handoff": {
+      "bis_obs": null,
+      "reward": null
+    },
+    "drugs_off": {
+      "bis_obs": null,
+      "reward": null
+    },
+    "C-s0": {
+      "bis_obs": "target_all20",
+      "reward": {
+        "bis_target": 50.0,
+        "bis_band": 10.0,
+        "bis_scale": 10.0,
+        "bis_weight": 1.0,
+        "spi_low": 25.0,
+        "spi_high": 50.0,
+        "spi_scale": 10.0,
+        "spi_weight": 1.0,
+        "spi_soft_high": 45.0,
+        "spi_soft_weight": 0.25,
+        "map_low": 65.0,
+        "map_high": 100.0,
+        "map_scale": 10.0,
+        "map_weight": 1.0,
+        "hr_low": 50.0,
+        "hr_high": 100.0,
+        "hr_scale": 10.0,
+        "hr_weight": 1.0,
+        "dose_deadband": 0.05,
+        "dose_weight": 1.0,
+        "invalid_penalty": 100.0,
+        "remi_down_weight": 0.5,
+        "remi_down_horizon": 12.0,
+        "remi_down_deadband": 0.02,
+        "remi_down_scale": 0.05
+      }
+    },
+    "BIS10-s0": {
+      "bis_obs": "target",
+      "reward": {
+        "bis_target": 50.0,
+        "bis_band": 10.0,
+        "bis_scale": 10.0,
+        "bis_weight": 1.0,
+        "spi_low": 25.0,
+        "spi_high": 50.0,
+        "spi_scale": 10.0,
+        "spi_weight": 1.0,
+        "map_low": 65.0,
+        "map_high": 100.0,
+        "map_scale": 10.0,
+        "map_weight": 1.0,
+        "hr_low": 50.0,
+        "hr_high": 100.0,
+        "hr_scale": 10.0,
+        "hr_weight": 1.0,
+        "dose_deadband": 0.05,
+        "dose_weight": 1.0,
+        "invalid_penalty": 100.0
+      }
+    }
+  }
+}

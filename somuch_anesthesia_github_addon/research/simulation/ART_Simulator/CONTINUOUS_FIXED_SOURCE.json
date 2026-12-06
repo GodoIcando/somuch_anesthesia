@@ -1,0 +1,14 @@
+{
+  "notebook": "PLETH_SPI_Latent_Rollout_Fast_v2(7).ipynb",
+  "sha256": "a0fa4ea710e4050a970f482f0c46649ca347ebbc8af02cf6d400b79bdf2f1e9b",
+  "cell_index": 21,
+  "normalization": "continuous_fixed",
+  "calibration_seconds": 300,
+  "minimum_calibration_points": 20,
+  "calibration_boundary": "inclusive; first valid time <= t <= first valid time + 300",
+  "ppga_reference": "median of predicted PPGA with valid PPGA/HBI during calibration",
+  "mapping": "100 * PPGA / (PPGA + reference)",
+  "hbi": "original running histogram + Gaussian CDF",
+  "smoothing": "5 s median + EMA tau=5 s, preserved across mode transition",
+  "control_start_sec": 1030
+}

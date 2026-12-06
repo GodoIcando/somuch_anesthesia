@@ -1,0 +1,2 @@
+# ART + SPI deployment dependencies
+-r requirements.spi.txt

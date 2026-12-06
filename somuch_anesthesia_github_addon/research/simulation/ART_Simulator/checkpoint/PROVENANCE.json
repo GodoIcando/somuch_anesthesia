@@ -1,0 +1,8 @@
+{
+  "checkpoint_source": "User attachment best.pt",
+  "checkpoint_sha256": "0a38d33f86760d635988ec670b187f95d9298736f6d794919e04ee25d0dad561",
+  "model_source": "VitalDB_PulseDB_Pyvital_NoCO_Rollout_Server(3).ipynb cell 6 RolloutModel",
+  "modification": "projection input width changed to cfg['input_dim']=28; other model operations unchanged",
+  "original_server_train_py_equivalence": "NOT_CHECKED: run compare_original.py on source server",
+  "strict_loading_does_not_prove_forward_equivalence": true
+}

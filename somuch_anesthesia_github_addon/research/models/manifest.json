@@ -1,0 +1,30 @@
+{
+  "C-s0": {
+    "path": "models/C-s0/final_model.zip",
+    "sha256": "0d2af4cb6b500bfa3e45f5c49c635d29c07560ce3259e3167b7a85dadc7dd89a",
+    "bytes": 495236,
+    "num_timesteps": 700416,
+    "seed": 0,
+    "observation_shape": [
+      18
+    ],
+    "action_shape": [
+      2
+    ],
+    "sb3_version": "2.7.1"
+  },
+  "BIS10-s0": {
+    "path": "models/BIS10-s0/final_model.zip",
+    "sha256": "9c9dcd80075b1fde9f96698b2d291d1d2dc6e458ce59f981a21a0485cf18910e",
+    "bytes": 495236,
+    "num_timesteps": 700416,
+    "seed": 0,
+    "observation_shape": [
+      18
+    ],
+    "action_shape": [
+      2
+    ],
+    "sb3_version": "2.7.1"
+  }
+}

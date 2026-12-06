@@ -1,0 +1,10 @@
+{
+  "continuous_fixed_archive_sha256": "8aaf9af5418a121091a50d8936f48fec1597af4b63c3804e2e36c6eb9fa08dce",
+  "hemodynamic_bank_sha256": "b4af684f38e4ca85bc79238ea5475ef9ba15328e47859d99abda6e48a33bdc68",
+  "bis_residual_bank_sha256": "ff93f2c0606af148aab6220b3eecd4329e548aec012207b1dd406df48eb7c449",
+  "bis_residual_source": "VitalDB training cases with ART BIS handoff and eligible aligned BIS/MAP/HR windows",
+  "previous_five_donor_release_sha256": "abc48957c6bab90c15cc4fdfa87268a91722284fc8562075d267590e5462e63c",
+  "original_hemodynamic_donors": 118,
+  "candidates_with_bis_handoff": 76,
+  "eligible_10min_window_starts": 6404
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Illustrative research objective only; set action_high in your own copy before training. Not validated clinical targets.",
+  "action_high": null,
+  "reward": {
+    "bis_target": 50.0, "spi_target": 35.0, "map_floor": 65.0,
+    "bis_scale": 10.0, "spi_scale": 15.0, "map_scale": 10.0,
+    "bis_weight": 1.0, "spi_weight": 1.0, "map_weight": 1.0,
+    "action_change_weight": 0.01, "invalid_penalty": 100.0
+  }
+}

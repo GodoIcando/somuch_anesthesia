@@ -1,0 +1,185 @@
+{
+  "schema": "art-spi-bdrug-v1",
+  "config": {
+    "data_root": "<local-data-root>",
+    "feature_root": "<local-feature-root>",
+    "bin_s": 5,
+    "steps": 24,
+    "horizon": 6,
+    "input_policy": "limited_locf",
+    "min_input_coverage": 0.8,
+    "drug_coverage": 0.8,
+    "use_missingness": true,
+    "min_future_targets": 1,
+    "d_model": 64,
+    "heads": 4,
+    "layers": 2,
+    "latent_dim": 32,
+    "dropout": 0.1,
+    "latent_weight": 0.1,
+    "anchor_weight": 0.2,
+    "delta_weight": 0.1,
+    "batch_size": 256,
+    "epochs": 20,
+    "patience": 5,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "workers": 0,
+    "seed": 2026,
+    "require_cuda": true,
+    "log_every": 100,
+    "train_cap": 500000,
+    "val_cap": 36000,
+    "test_cap": 60000,
+    "preview_origins": 180,
+    "preview_every": 1,
+    "test_preview_origins": 360,
+    "include_drug": true,
+    "include_patient": false,
+    "input_dim": 28,
+    "arm": "B_drug"
+  },
+  "norm": {
+    "input_mean": [
+      83.60354246304009,
+      73.50614706489142,
+      40.50606118987734
+    ],
+    "input_std": [
+      22.253433693480616,
+      16.276925449817377,
+      17.59519718652834
+    ],
+    "target_mean": 28.64591393378844,
+    "target_std": 12.443371880384989,
+    "baseline_mean": [
+      28.642168501635837,
+      28.664702237485155,
+      28.660569308406366,
+      28.632909767462085,
+      28.614323293758734,
+      28.66080990228862
+    ],
+    "baseline_median": [
+      32.98106384277344,
+      32.98106384277344,
+      32.98107147216797,
+      32.98106384277344,
+      32.981056213378906,
+      32.98106384277344
+    ],
+    "target_count": [
+      280752,
+      280351,
+      279839,
+      279918,
+      279865,
+      279558
+    ],
+    "features": [
+      "map",
+      "hr",
+      "bis",
+      "map_observed",
+      "hr_observed",
+      "bis_observed",
+      "log_map_age_s",
+      "log_hr_age_s",
+      "log_bis_age_s",
+      "map_never_observed",
+      "hr_never_observed",
+      "bis_never_observed",
+      "propofol_20_rate",
+      "remifentanil_20_rate",
+      "remifentanil_50_rate",
+      "rocuronium_rate",
+      "propofol_20_rate_observed",
+      "remifentanil_20_rate_observed",
+      "remifentanil_50_rate_observed",
+      "rocuronium_rate_observed",
+      "log_propofol_20_rate_age_s",
+      "log_remifentanil_20_rate_age_s",
+      "log_remifentanil_50_rate_age_s",
+      "log_rocuronium_rate_age_s",
+      "propofol_20_rate_never_observed",
+      "remifentanil_20_rate_never_observed",
+      "remifentanil_50_rate_never_observed",
+      "rocuronium_rate_never_observed"
+    ],
+    "extra_statistics": {
+      "age": {
+        "mean": 57.09781979977753,
+        "std": 15.020262166759414,
+        "n": 4495
+      },
+      "sex_male": {
+        "mean": 0.49988876529477194,
+        "std": 0.4999999876268402,
+        "n": 4495
+      },
+      "height": {
+        "mean": 162.04519688542823,
+        "std": 9.925395651727886,
+        "n": 4495
+      },
+      "weight": {
+        "mean": 61.293641824249164,
+        "std": 11.889954615249327,
+        "n": 4495
+      },
+      "asa": {
+        "mean": 1.8479147778785132,
+        "std": 0.6724319565310732,
+        "n": 4412
+      },
+      "propofol_20_rate": {
+        "mean": 2.444249040567439,
+        "std": 1.2941125177401356,
+        "n": 5308011
+      },
+      "remifentanil_20_rate": {
+        "mean": 2.302320536258872,
+        "std": 1.4096102954632714,
+        "n": 7628316
+      },
+      "remifentanil_50_rate": {
+        "mean": 2.1586571484690977,
+        "std": 1.1151901974317855,
+        "n": 146368
+      },
+      "rocuronium_rate": {
+        "mean": 2.0131532310480638,
+        "std": 0.5510009313028308,
+        "n": 686887
+      }
+    }
+  },
+  "test_fixture": false,
+  "source_checkpoint": "checkpoint/B_drug/best.pt",
+  "model_definition_provenance": "train.py supplied to exporter; see checkpoint/PROVENANCE.json when bundled",
+  "checkpoint_sha256": "0a38d33f86760d635988ec670b187f95d9298736f6d794919e04ee25d0dad561",
+  "train_source_sha256": "ef050c346a0c34e15c4f3f7677bf2726f81ab6a6a545223907fdc049e4448140",
+  "torch_version": "2.5.1+cpu",
+  "python_version": "3.12.16",
+  "input_contract": "core 12 + drug 16; log1p pump equivalent mL/h",
+  "cold_start": "ART 600 s; 430 s fixed burn-in; Continuous Fixed policy starts 1030 s",
+  "ppga_training_overlap_with_art": {
+    "status": "unknown"
+  },
+  "model_sha256": "bf8bde14a53571f4480f23561f33ce65e3671a1ba040dcd67b3f1f9c08a25293",
+  "parity_reference_sha256": "7b83992c2938278548d59ed4e77b570be6c3d3c55c76701a5abfc4d091a11c85",
+  "export_parity": {
+    "passed": true,
+    "max_abs_error_normalized": 0.0,
+    "inputs": "12 synthetic windows, batch sizes 1/4/7",
+    "scope": "serialization equivalence, not prediction accuracy"
+  },
+  "spi_normalization": {
+    "method": "continuous_fixed",
+    "calibration_seconds": 300,
+    "minimum_points": 20,
+    "ppga_reference": "inclusive-window median of valid predicted PPGA",
+    "formula": "100 * PPGA / (PPGA + reference)",
+    "hbi": "original running histogram + Gaussian CDF"
+  }
+}
