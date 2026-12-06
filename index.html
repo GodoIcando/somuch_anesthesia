@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#245ce8">
 <title>마취약물 자동화 관제 · 쏘마취 | 융합연구학점제 결과보고서</title>
-<meta name="description" content="오프라인 강화학습 기반 마취약물 자동화 관제: 안전성 검증 및 휴먼-인-더-루프 파일럿 (2026학년도 2학기 융합연구학점제)">
+<meta name="description" content="저자극 마취 유지기의 다중 지표 자동제어: 환자 시뮬레이터 기반 강화학습 평가 (2026학년도 2학기 융합연구학점제)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 :root{
@@ -23,7 +23,7 @@ a{color:var(--blue)}
 .skip:focus{left:8px}
 p{margin:0 0 14px}
 </style>
-</head>
+<style>.switcher{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.switcher button{font:inherit;font-size:14px;font-weight:700;border:1px solid #d6ddeb;background:white;border-radius:9px;padding:7px 12px;color:var(--muted);cursor:pointer}.switcher button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.switcher button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}#chart-test svg{width:100%;display:block}#chart-pf svg{width:100%;display:block}@media(max-width:480px){.wrap{padding:0 16px}.card{padding:16px}.stage{padding:14px}.sh{gap:10px}.sh .rn{min-width:40px;font-size:34px}.strip div{padding:14px}.grid{grid-template-columns:minmax(0,1fr)}.vt .v{font-size:26px}.tip{max-width:90vw;white-space:normal}}</style></head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
@@ -71,19 +71,19 @@ header.nav a.l:hover,header.nav a.l.on{color:var(--blue)}
 <section class="hero" id="top"><div class="wrap">
   <div class="eyebrow">쏘마취 · 융합연구학점제 2026-2</div>
   <h1>BIS 너머를 보는<br><em>마취약물 자동화 관제</em></h1>
-  <p class="lead">오프라인 강화학습 기반 마취약물 자동화 관제: 안전성 검증 및 휴먼-인-더-루프 파일럿</p>
-  <p class="subl">진정(BIS)·혈역학(MAP·HR)·진통(SPI)을 하나의 환경에 담은 환자 시뮬레이터 위에서 프로포폴과 레미펜타닐 투여를 학습한 강화학습 에이전트를 만들고, 기준 모델과 비교해 검증했습니다.</p>
+  <p class="lead">저자극 마취 유지기의 다중 지표 자동제어: 환자 시뮬레이터 기반 강화학습 평가</p>
+  <p class="subl">진정(BIS)·혈역학(MAP·HR)·진통(SPI)을 하나의 환경에 담은 환자 시뮬레이터 위에서 프로포폴과 레미펜타닐을 제어하는 온폴리시 PPO를 구현하고, 동일 시험군에서 두 정책 구성을 비교했습니다.</p>
   <div class="ctas"><a class="btn p" href="#replay">▶ 투여 리플레이 보기</a><a class="btn" href="#results">결과 요약</a><a class="btn" href="https://github.com/GodoIcando/somuch_anesthesia" target="_blank" rel="noopener">GitHub 저장소 ↗</a></div>
-  <div class="chips"><span class="chip">PPO 강화학습</span><span class="chip">환자 시뮬레이터</span><span class="chip">VitalDB</span><span class="chip">SPI 추정</span><span class="chip">휴먼-인-더-루프</span></div>
+  <div class="chips"><span class="chip">PPO 강화학습</span><span class="chip">환자 시뮬레이터</span><span class="chip">VitalDB</span><span class="chip">SPI 추정</span><span class="chip">폐루프 제어</span></div>
   <div class="strip">
-    <div><b>4<small>신호</small></b><span>BIS · MAP · HR · SPI 동시 예측</span></div>
-    <div><b>62<small>명</small></b><span>실제 SPI 기록으로 검증한 환자</span></div>
+    <div><b>4<small>신호</small></b><span>BIS · MAP · HR · SPI 제어 관측</span></div>
+    <div><b>62<small>명</small></b><span>SPI 정규화 선정 및 평가 환자</span></div>
     <div><b>57·16·14</b><span>강화학습 train · dev · test 환자</span></div>
     <div><b>700,416<small>step</small></b><span>PPO 최종 모델 학습량</span></div>
   </div>
-  <div class="team"><span><b>팀</b> 쏘마취</span><span><b>유형</b> 학술연구(조사·분석/실험·실습)</span><span><b>팀원</b> 박호연(팀장·국어국문) · 신민지(인공지능융합) · 윤건영(의예) · 김지민(의예)</span><span><b>지도교수</b> 심재금 김재광</span></div>
+  <div class="team"><span><b>팀</b> 쏘마취</span><span><b>유형</b> 학술연구(조사·분석/실험·실습)</span><span><b>팀원</b> 박호연(팀장·국어국문) · 신민지(인공지능융합) · 윤건영(의예) · 김지민(의예)</span><span><b>지도교수</b> 심재금</span></div>
   <div class="heroimg"><span class="tag">MODEL</span><span class="tag2">PPGA FORECAST</span>
-    <img src="assets/fig5.png" alt="잠재 상태 전이 기반 PPGA 예측 모델 구조" data-zoom></div>
+    <img src="assets/report-ppga.png" alt="잠재 상태 전이 기반 PPGA 예측 모델 구조" data-zoom></div>
 </div></section>
 
 <style>
@@ -131,35 +131,7 @@ code{background:#eef1f7;padding:1px 6px;border-radius:5px;font-size:.88em}
 ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
 </style>
 
-<section class="s" id="intro"><div class="wrap">
-  <div class="sh"><div class="rn">Ⅰ</div><div><div class="ey">Background</div><h2>서론</h2><p>BIS만 보는 마취 자동화의 빈틈에서 출발합니다.</p></div></div>
-
-  <div class="callout"><b>초록</b><br>전신마취 중 약물 투여 자동화는 BIS 하나만 되먹임 신호로 쓰는 경우가 많아 혈압과 진통이 따로 관리되지 않는다. 본 연구는 BIS·MAP·HR·SPI를 함께 다루는 강화학습 환경을 만들고, VitalDB 수술 변동을 재생하는 환자 시뮬레이터와 PPGA 예측 기반 SPI 추정 모델(실제 환자 62명 검증, MAE 15.84)을 구축했다. PF로 추정한 환자별 PK/PD 파라미터를 관측에 포함한 PPO 에이전트(C)를 test 14명에서 BIS 기준 모델(BIS10)과 비교한 결과, SPI 25–50 유지율은 같았고(0.73 대 0.72) 첫 5분 SPI&gt;50 시간은 짧았으나(2.08분 대 2.33분), 프로포폴 사용이 늘어 BIS 40–60 유지율은 낮았다(0.75 대 0.83).</div>
-
-  <div class="nlab"><b>01</b><h3>연구 배경 및 필요성</h3></div>
-  <p>전신마취는 무의식·진통·부동이 동시에 유지되어야 하며, 유지기에는 프로포폴과 레미펜타닐을 지속 주입한다. 같은 용량에도 환자 반응 차이가 크고, 모집단 PK/PD 모델도 환자별 농도 예측오차가 <b>4–87%</b>로 넓게 분포한다<span class="cite">[1,2]</span>.</p>
-  <div class="grid">
-    <div class="card"><span class="num">01</span><h4>BIS만으로는 부족하다</h4><p>Joosten 등<span class="cite">[4]</span>의 RCT에서 BIS 폐루프는 BIS 40–60 유지 시간을 84%(수동 56%)로 늘렸지만 MAP 60 mmHg 미만 시간은 같았다.</p></div>
-    <div class="card"><span class="num">02</span><h4>혈압은 따로 관리해야 한다</h4><p>MAP 65 mmHg 미만 노출은 급성 신손상·심근 손상과 연관되고<span class="cite">[5]</span>, POQI 2024는 고위험 환자에서 MAP ≥ 60 mmHg를 권고한다<span class="cite">[6]</span>.</p></div>
-    <div class="card"><span class="num">03</span><h4>진통은 BIS에 보이지 않는다</h4><p>PPGA와 HBI로 수술 자극을 수치화한 SPI가 개발되었고<span class="cite">[7]</span>, 다기관 RCT는 통증 모니터 부재를 한계로 밝혔다<span class="cite">[8]</span>.</p></div>
-  </div>
-
-  <div class="nlab"><b>02</b><h3>선행연구</h3></div>
-  <h4>가. 강화학습 기반 마취 약물 제어</h4>
-  <p>Moore<span class="cite">[9]</span>와 Padmanabhan<span class="cite">[10]</span>에서 시작해 Yun<span class="cite">[11]</span>은 VitalDB 약 3,000명으로 심층강화학습의 실현 가능성을, Cai<span class="cite">[12]</span>는 오프라인 강화학습 개인화를 보였다. Tu<span class="cite">[13]</span>의 다중 목표 제어와 Li<span class="cite">[14]</span>의 다중 에이전트가 이어졌으나 <b>Li의 보상은 BIS만</b>으로 구성되어 MAP·HR은 관측에만 쓰였다. 환자별 PK/PD 추정<span class="cite">[15,16]</span>은 주로 모델 기반 제어에 쓰였고 강화학습 관측으로는 제공되지 않았다.</p>
-  <h4>나. 강화학습용 마취 환자 시뮬레이터</h4>
-  <p>정책은 시행착오로 학습하므로 실제 환자에게 직접 학습시킬 수 없다<span class="cite">[17]</span>. 대표적인 AReS<span class="cite">[18]</span>는 Eleveld<span class="cite">[1]</span>·Su<span class="cite">[19,20]</span> 모델에 <b>미리 정한 자극 프로파일</b>을 더한다. 그러나 실제 자극 반응은 시술마다 크고 MAP 상승이 최대 약 28 mmHg에 이르며<span class="cite">[21]</span>, 임상의가 적정한 기록에는 용량-효과가 역전되는 <b>적정 역설</b>이 있다<span class="cite">[23]</span>.</p>
-  <h4>다. 통각 지표 SPI</h4>
-  <p>SPI는 PPGA에 더 큰 가중치를 두고 0–100으로 표현한다<span class="cite">[7]</span>. 레미펜타닐 농도를 잘 반영하고<span class="cite">[25]</span> SPI 유도 투여가 약물 사용량과 회복 시간을 줄인다는 보고<span class="cite">[26,27]</span>가 있으나, <b>시뮬레이터나 강화학습의 보상·관측에 SPI를 넣은 연구는 없었다.</b></p>
-
-  <div class="nlab"><b>03</b><h3>연구 목적</h3></div>
-  <p>환자별 추정 정보, 실제 수술 중 신호 변동, 진통 지표를 <b>하나의 강화학습 환경</b>에서 결합한다.</p>
-  <div class="grid">
-    <div class="card"><span class="num">STEP 01</span><h4>환자 맥락 연결</h4><p>PF로 추정한 환자별 PK/PD 파라미터를 PPO 관측의 맥락 정보로 연결</p></div>
-    <div class="card"><span class="num">STEP 02</span><h4>다중 신호 시뮬레이터</h4><p>VitalDB 수술 변동을 재생하는 시뮬레이터 + 약물에 반응하는 SPI 추정 모델</p></div>
-    <div class="card"><span class="num">STEP 03</span><h4>투여 정책 학습·검증</h4><p>BIS·MAP·HR·SPI 위에서 프로포폴·레미펜타닐 투여를 학습하고 기준 모델과 비교</p></div>
-  </div>
-</div></section>
+<section class="s" id="intro"><div class="wrap"><div class="sh"><div class="rn">Ⅰ</div><div><div class="ey">Background</div><h2>서론</h2><p>저자극 마취 유지기의 다중 지표 폐루프 제어</p></div></div><div class="callout"><b>초록</b><br>1단계에서 PF 환자 정보 제공에 따른 BIS 오차 개선을 확인했다(10명, 환자 중앙값 MAE 6.84 → 3.61). 2단계에서는 VitalDB 기반 BIS·MAP·HR과 SPI 추정 모듈을 통합하고 두 PPO 정책을 비교했다. 최종 시험 14례에서 C-s0는 MAP 유지율 71.42%, BIS 유지율 70.63%를 기록했으며 BIS10-s0는 각각 67.72%, 77.80%였다. 결과는 가상 환경에 한정된다.</div><div class="nlab"><b>01</b><h3>연구 배경 및 필요성</h3></div><p>같은 약물 투여율에서도 환자마다 반응이 다르다. 실시간 생체신호를 활용하는 폐루프는 이를 반영하기 위한 접근이다. 연구에서 설정한 제어 우선순위는 <b>BIS → SPI → MAP → HR</b>이다.</p><div class="grid"><div class="card"><span class="num">01</span><h4>BIS</h4><p>마취 최면 깊이</p></div><div class="card"><span class="num">02</span><h4>SPI</h4><p>수술 자극과 항침해수용 효과의 균형을 간접 반영</p></div><div class="card"><span class="num">03</span><h4>MAP · HR</h4><p>혈역학적 반응 평가</p></div></div><div class="nlab"><b>02</b><h3>선행연구</h3></div><p>Joosten 등[4]의 다중 폐루프 무작위시험에서 BIS 범위 유지 시간 중앙값은 자동군 84%, 대조군 56%였다. 강화학습은 BIS에서 혈압·다중 목표 및 다약제 제어로 확장되어 왔다[8–14,30]. 본 연구에서 검토한 모형 중 사용할 수 있는 신호와 투약 이력으로 SPI를 추정하여 가상 환경에 연결하는 모듈은 확보하지 못했다.</p><div class="nlab"><b>03</b><h3>연구 목적</h3></div><div class="grid"><div class="card"><span class="num">STAGE 01</span><h4>환자 정보의 효과</h4><p>PF 기반 환자 특성 추정 정보를 PPO 관측에 제공하고 BIS 제어 성능을 비교한다.</p></div><div class="card"><span class="num">STAGE 02</span><h4>통합 환자 환경</h4><p>환자별 약물 반응, 공동 잔차, SPI 추정을 결합한다.</p></div><div class="card"><span class="num">EVALUATION</span><h4>다중 지표 제어</h4><p>두 PPO 정책 구성의 최종 시험 성능과 상충 관계를 평가한다.</p></div></div></div></section>
 
 <style>
 .flow{display:grid;grid-template-columns:1fr 34px 1.5fr 34px 1fr;gap:0;margin:22px 0 6px;align-items:stretch}
@@ -170,27 +142,7 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
 .ar{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:22px;font-weight:900}
 @media(max-width:760px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg);height:30px}}
 </style>
-<section class="s alt" id="method"><div class="wrap">
-  <div class="sh"><div class="rn">Ⅱ</div><div><div class="ey">Method</div><h2>연구 방법</h2><p>데이터 → 환자 시뮬레이터 → 강화학습</p></div></div>
-
-  <div class="nlab"><b>01</b><h3>연구 데이터 및 전처리</h3></div>
-  <div class="grid">
-    <div class="card"><span class="num">PUBLIC</span><h4>VitalDB<span class="cite">[24]</span></h4><p>서울대병원 수술 환자의 고해상도 다중 생체신호 DB. BIS·MAP·HR·약물 주입과 PPG 파형(PPGA 추출)을 시뮬레이터 학습과 수술 변동 재생에 사용했다.</p></div>
-    <div class="card"><span class="num">PRIVATE</span><h4>SPI 측정 기록</h4><p>VitalDB에는 SPI가 없어, 실제 SPI가 측정된 환자 <b>69명</b>의 기록(심재금 교수 제공)으로 SPI 추정 모델을 검증했다. 공통 조건을 충족한 62명을 사용했다.</p></div>
-  </div>
-  <div class="todo"><b>작성 보완 필요</b> · 데이터셋 세부 설명과 전처리·환자 선정(제외) 기준은 원본 양식에 메모만 있어 아직 담지 못했습니다.</div>
-
-  <div class="nlab"><b>02</b><h3>환자 시뮬레이션 모델</h3></div>
-  <p>BIS·MAP·HR은 하나의 예측 모델로, <b>SPI는 분리</b>해 구성했다. VitalDB에 SPI가 없어 비공개 환자 기록으로 따로 검증해야 했기 때문이다. 둘을 통합한 시뮬레이터의 코드는 GitHub에 공개한다.</p>
-  <div class="flow">
-    <div class="fb a"><b>PPO 에이전트</b>관측을 보고 프로포폴·레미펜타닐 투여율 결정 (10초 간격)</div><div class="ar">→</div>
-    <div class="fb"><b>통합 환자 시뮬레이터</b><ul><li>BIS·MAP·HR 예측 모델 (VitalDB)</li><li>실제 수술 변동 재생</li><li>PPGA 예측 + HR→HBI → <b>SPI</b></li><li>PF 환자별 PK/PD 추정</li></ul></div><div class="ar">→</div>
-    <div class="fb a"><b>관측 · 보상</b>BIS · MAP · HR · SPI, 목표 범위 이탈 벌점</div>
-  </div>
-  <p class="cap" style="text-align:center">↺ 관측이 다시 에이전트로 돌아가는 폐루프</p>
-  <div class="todo"><b>작성 보완 필요</b> · BIS·MAP·HR 예측 모델의 구조 설명은 원본 양식에 아직 비어 있습니다.</div>
-
-  <h4>SPI 예측 모델</h4>
+<section class="s alt" id="method"><div class="wrap"><div class="sh"><div class="rn">Ⅱ</div><div><div class="ey">Method</div><h2>연구 방법</h2><p>데이터 → 환자 시뮬레이터 → 강화학습</p></div></div><div class="nlab"><b>01</b><h3>데이터셋 및 전처리</h3></div><div class="grid"><div class="card"><span class="num">PUBLIC</span><h4>VitalDB · 6,388례</h4><p>서울대학교병원 비심장 수술 공개 데이터. ART 기록 200례로 통합 시뮬레이터와 정책 코호트를 구성하고 PPG로 PPGA를 추출했다.</p></div><div class="card"><span class="num">PRIVATE</span><h4>SPI 측정 기록 · 69례</h4><p>강북삼성병원 연구용 기록 중 공통 평가 조건을 충족한 62례를 정규화 방식 선택 및 오차 비교에 사용했다.</p></div></div><div class="tw"><table><thead><tr><th>단계</th><th>학습</th><th>개발</th><th>시험</th><th>합계</th></tr></thead><tbody><tr><td>최초 ART 코호트</td><td>120</td><td>40</td><td>40</td><td>200</td></tr><tr><td>통합 시뮬레이터 적격</td><td>77</td><td>19</td><td>19</td><td>115</td></tr><tr><td>최종 RL 적격</td><td>57</td><td>16</td><td>14</td><td>87</td></tr></tbody></table></div><p>환자 단위 60:20:20 분할(시드 20261201). 유지기 시작은 첫 양의 프로포폴 투여 후 600초와 수술 시작 중 늦은 시각이다. BIS 0 초과 100 이하, SQI ≥ 50, 15초 후향 중앙값을 적용한다. 사전 투여 20분, 유지기 60분, 유효 BIS 80% 이상, 연속 결측 120초 이하 등으로 116례를 선별하고 초기 MAP·HR 조건으로 115례를 확보했다. 투여율 이상 또는 초기 BIS 30 미만 28례를 제외했다.</p><div class="nlab"><b>02</b><h3>1단계: 입자필터 관측 비교</h3></div><p>가상 환자 50명(학습 40명, 시험 10명)의 반응을 추정하고 실제 투여 재생으로 PF를 갱신했다. 7차원 PPO-noPF와 PF 요약 6개를 추가한 13차원 PPO+PF를 비교했다.</p><div class="nlab"><b>03</b><h3>통합 환자 시뮬레이터</h3></div><figure><img src="assets/report-flow.png" alt="그림 1. 가상 환자 초기화부터 두 약물의 폐루프 제어까지" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 1. 가상 환자 초기화부터 두 약물의 폐루프 제어까지</figcaption></figure><div class="grid"><div class="card"><span class="num">BIS</span><h4>PK/PD + 입자필터</h4><p>Eleveld 계열 3구획 PK 및 효과처 구획, Hill 반응. A1 10,000입자로 파라미터 추정, A2는 60초마다 실측 BIS를 동화하는 후향적 시변 궤적. 온라인 512입자 필터는 모의 BIS로 60초마다 갱신한다.</p></div><div class="card"><span class="num">MAP · HR</span><h4>상대 반응 Bq</h4><p>Su 등과 AReS의 기전 구조로 상대 반응 q를 계산하고 초기 10분 실측 블록으로 환자별 기준 B를 추정한다. 인계 후 Bq에 공동 잔차를 더한다.</p></div><div class="card"><span class="num">RESIDUAL</span><h4>공동 잔차</h4><p>학습군 제공자 69명, 시작점 6,404개에서 BIS·MAP·HR 변동을 같은 시간축으로 재생한다. HR 동반 상승 성분은 레미펜타닐 효과처 농도 차이로 조정한다.</p></div></div>  <h4>SPI 예측 모델</h4>
   <p>SPI는 정규화한 PPGA와 HBI를 0.7 : 0.3으로 결합한 값이다<span class="cite">[7]</span>.</p>
   <div class="f">SPI = 100 − ( 0.7 × PPGA<sub>norm</sub> + 0.3 × HBI<sub>norm</sub> )</div>
   <p>PPG 파형 전체를 복원하면 위상까지 맞춰야 해 오차가 SPI에 누적된다. 그래서 <b>PPGA와 HBI만 따로 추정</b>하는 간접 구조를 택했다.</p>
@@ -199,9 +151,9 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
     <div class="card"><span class="num">PPGA</span><h4>딥러닝으로 예측</h4><p>혈관 반응과 약물 영향을 받아 HR만으로는 구할 수 없어, 생체신호·약물 이력으로 학습한 Transformer 모델로 예측한다.</p></div>
   </div>
 
-  <h4>잠재 공간 기반 PPGA 예측 모델</h4>
+  <h4>잠재 공간 기반 PPGA 예측 모델</h4><figure><img src="assets/report-ppga.png" alt="그림 2. 잠재 상태 전이 기반 PPGA 예측 구조" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 2. 잠재 상태 전이 기반 PPGA 예측 구조</figcaption></figure>
   <div class="grid">
-    <div class="card"><span class="num">INPUT</span><h4>24 × 28</h4><p>MAP·HR·BIS + 약물 4채널, 시점당 28차원. 최근 120초(5초 × 24시점).</p></div>
+    <div class="card"><span class="num">INPUT</span><h4>24 × 28</h4><p>MAP·HR·BIS + 약물 4채널, 시점당 28차원. 최근 120초(5초 × 24시점). 표준화 관측값, 관측 표시, 직전 관측 이후 경과시간 및 이력 부재 표시. 약물 채널은 프로포폴, 레미펜타닐 2개, 로쿠로늄. 결측은 30초까지 직전 값, 이후 학습 평균으로 대체한다.</p></div>
     <div class="card"><span class="num">ENCODER</span><h4>Causal Transformer</h4><p>64차원 임베딩, 4-head 2층. 마지막 출력을 32차원 잠재 상태 z₀로 변환.</p></div>
     <div class="card"><span class="num">DECODER</span><h4>잔차 전이 + 공유 디코더</h4><p>z<sub>k+1</sub> = z<sub>k</sub> + T(z<sub>k</sub>)를 6번 적용해 30초 PPGA 예측. 시뮬레이터는 +5초 값을 사용.</p></div>
   </div>
@@ -215,116 +167,9 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
   </div>
   <div class="callout">정규화 선정 근거와 비교 실험은 <a href="#appendix">부록 A</a>에 있습니다.</div>
 
-  <div class="nlab"><b>03</b><h3>강화학습 기반 마취약물 제어</h3></div>
-  <div class="grid">
-    <div class="card"><span class="num">STATE</span><h4>관측 18차원</h4><p>BIS·MAP·HR·SPI + PF 추정 환자 PK/PD 파라미터 + 인구통계. SPI 무효면 0.</p></div>
-    <div class="card"><span class="num">ACTION</span><h4>투여율 2개</h4><p>프로포폴·레미펜타닐 (연속값). 10초마다 결정, 한 에피소드는 약 43분(257 step).</p></div>
-    <div class="card"><span class="num">SPLIT</span><h4>57 · 16 · 14</h4><p>train / dev / test 환자. 병렬 환경 8개, n_steps 512, batch 256.</p></div>
-  </div>
-  <h4>보상 함수</h4>
-  <p>기본 보상(BIS10)은 BIS·MAP·HR 범위 이탈과 투여량 급변 벌점의 합이다. 제안 모델 C는 두 항을 더한다.</p>
-  <div class="tw"><table>
-    <thead><tr><th>항목</th><th style="text-align:left">목표 / 의미</th></tr></thead>
-    <tbody>
-    <tr><td>BIS</td><td class="l">40–60 (목표 50)</td></tr>
-    <tr><td>SPI</td><td class="l">25–50 + 45 초과분에 <b>상방 약한 벌점</b>(가중치 0.25, 상한 없음)</td></tr>
-    <tr><td>MAP / HR</td><td class="l">65–100 mmHg / 50–100 bpm</td></tr>
-    <tr><td>투여량 변화</td><td class="l">데드밴드 0.05를 넘는 급변 벌점</td></tr>
-    <tr><td>레미펜타닐 감량 (E2)</td><td class="l">초반 12 step 동안의 급격한 감량에 벌점(가중치 0.5)</td></tr>
-    </tbody></table></div>
-  <h4>알고리즘 및 학습 전략</h4>
-  <p>Stable-Baselines3 PPO에 PF 환자 추정을 결합했다(PPO-PF). <b>C의 핵심 차이는 관측 정규화</b>다. 기준 BIS10은 MAP·HR·SPI를 /100으로 스케일링해 SPI 20→70이 입력 0.5에 그치지만, C는 목표 중심 /20 스케일로 변화를 더 크게 전달한다. 학습 seed 0·1·2로 700,416 step 학습했고, 수렴 기준을 미리 정해 미수렴 run만 +700k step 이어 학습했다.</p>
-  <h4>의료진 개입 및 제어권 전환</h4>
-  <p>에이전트는 시작 시 임상 기록의 레미펜타닐 투여율을 <b>인계(handoff)</b>받는다. 비교 기준으로 인계 투여율을 유지하는 <code>hold_handoff</code>와 투약을 중단하는 <code>drugs_off</code>를 함께 평가한다.</p>
-</div></section>
+<div class="nlab"><b>04</b><h3>유지기 초기화 및 인계</h3></div><div class="tw"><table><thead><tr><th>유지기 경과</th><th>시뮬레이터 동작</th></tr></thead><tbody><tr><td>0–10:00</td><td>실측 투여 재생, PK/PD 진행 및 MAP·HR 보정</td></tr><tr><td>10:00</td><td>생리 상태 생성 및 공동 잔차 재생 시작</td></tr><tr><td>10:00–17:10</td><td>인계 투여율 유지, SPI 120초 이력·300초 기준 확보</td></tr><tr><td>17:10–60:00</td><td>PPO 10초마다 제어, 생리 상태 1초·SPI 5초 갱신</td></tr></tbody></table></div><div class="nlab"><b>05</b><h3>강화학습 기반 약물 제어</h3></div><div class="grid"><div class="card"><span class="num">STATE</span><h4>18차원 관측</h4><p>생체신호 4개, SPI 유효 표시, 경과 비율, 직전 투여율 2개, 인구학적 변수 4개, PF 요약 6개.</p></div><div class="card"><span class="num">ACTION</span><h4>두 연속 투여율</h4><p>프로포폴·레미펜타닐. 실험 상한 200 및 1.0 µg/kg/min. 10초 행동 257회.</p></div><div class="card"><span class="num">PPO</span><h4>온폴리시 학습</h4><p>시뮬레이터에서 현재 정책으로 새 궤적을 생성하고 학습. 시험은 정책 평균 행동 사용.</p></div></div><h4>정책별 생체신호 관측 변환</h4><div class="tw"><table><thead><tr><th>관측</th><th>C-s0</th><th>BIS10-s0</th></tr></thead><tbody><tr><td>BIS</td><td>(BIS−50)/10</td><td>(BIS−50)/10</td></tr><tr><td>MAP</td><td>(MAP−82.5)/20</td><td>MAP/100</td></tr><tr><td>HR</td><td>(HR−75)/20</td><td>HR/100</td></tr><tr><td>SPI</td><td>(SPI−37.5)/20</td><td>SPI/100</td></tr></tbody></table></div><h4>보상 함수</h4><p>두 정책 모두 네 지표와 투여율 변화 벌점을 사용한다. C-s0는 SPI 45 초과 및 초기 레미펜타닐 급감 벌점을 추가한다.</p><div class="tw"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody><tr><td>BIS</td><td>목표 50, 40–60 밖 기울기 2배</td></tr><tr><td>MAP · HR</td><td>65–100 mmHg / 50–100 bpm 범위 이탈</td></tr><tr><td>SPI</td><td>25–50 범위 이탈 + C-s0에서만 45 초과 벌점(λ=0.25)</td></tr><tr><td>투여율 변화</td><td>상한 대비 비율 변화의 데드밴드 0.05</td></tr><tr><td>초기 레미펜타닐 급감</td><td>C-s0에만 적용, 12스텝에 걸쳐 감쇠</td></tr></tbody></table></div><p>SPI가 무효화되면 보상 −100과 에피소드 종료를 적용했다.</p><h4>학습 및 시험 설정</h4><div class="tw"><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>알고리즘</td><td>Stable-Baselines3 2.7.1 PPO (MlpPolicy)</td></tr><tr><td>정책·가치망</td><td>각 128노드 은닉층 2개</td></tr><tr><td>학습률 / 할인율</td><td>3×10⁻⁴ / 0.995</td></tr><tr><td>GAE λ / clip</td><td>0.95 / 0.2</td></tr><tr><td>병렬 환경 / 롤아웃</td><td>8 / 환경당 512</td></tr><tr><td>미니배치 / 반복</td><td>256 / 10</td></tr><tr><td>최종 체크포인트</td><td>학습 시드 0 · 700,416스텝</td></tr><tr><td>시험</td><td>14례 × 평가 시드 0·1·2 = 정책당 42회</td></tr></tbody></table></div></div></section>
 
-<section class="s" id="results"><div class="wrap">
-  <div class="sh"><div class="rn">Ⅲ</div><div><div class="ey">Evaluation</div><h2>실험 설계 및 평가</h2><p>시뮬레이터 검증 → 정책 평가</p></div></div>
-
-  <div class="nlab"><b>01</b><h3>환자 시뮬레이션 모델 평가</h3></div>
-  <div class="todo"><b>작성 보완 필요</b> · BIS·MAP·HR 예측 성능 수치와 실제 환자 값 비교 그래프가 들어갈 자리입니다.</div>
-  <h4>PPGA 예측 성능 (VitalDB)</h4>
-  <p>수술 사례 단위로 분할해 같은 사례가 섞이지 않게 했고, 테스트 478개 사례의 <b>199,101개</b> 미래 PPGA 관측값으로 평가했다. 배치 256, 학습률 0.001, 최대 20 epoch, 조기 종료 5 epoch.</p>
-  <div class="tiles">
-    <div class="tile"><b>9.96</b><span>MAE</span></div><div class="tile"><b>12.56</b><span>RMSE</span></div><div class="tile"><b>0.263</b><span>Pearson r</span></div><div class="tile"><b>−8.0%</b><span>평균값 기준 모델 대비 MAE (중앙값 기준 −5.7%)</span></div>
-  </div>
-  <div class="callout">상수 예측보다 절대오차는 낮지만 <b>상관(0.263)은 제한적</b>이다. 말초혈관 반응·수술 자극·측정 환경 등 입력만으로 설명되지 않는 요인 때문으로 해석한다.</div>
-  <h4>실제 환자 기록 기반 SPI 추정 성능</h4>
-  <p>SPI가 측정된 환자 62명, 기준값 산출 구간을 제외한 <b>43,757개</b> 관측값에서 실측과 추정을 비교했다.</p>
-  <div class="tw"><table>
-    <thead><tr><th>모델</th><th>MAE</th><th>RMSE</th><th>Pearson r</th><th>R²</th><th>Bias</th><th>ΔSPI MAE</th></tr></thead>
-    <tbody><tr><td>Continuous Fixed (최종)</td><td>15.837</td><td>18.048</td><td>0.454</td><td>−1.019</td><td>−2.240</td><td>2.247</td></tr></tbody></table></div>
-  <figure><img src="assets/fig4.png" alt="실제 SPI 측정값과 모델 추정값 비교" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 1. 실제 SPI(검정)와 세 정규화 방식의 추정값 (사례별 MAE 표기)</figcaption></figure>
-  <p>일부 환자에서는 수준과 장기 추세를 재현했지만 급변과 단기 변동에서는 오차가 컸고, 평균 R²가 음수여서 <b>실제 SPI 변동을 충분히 설명하지는 못하는 한계</b>가 있다.</p>
-
-  <div class="nlab"><b>02</b><h3>강화학습 모델 평가</h3></div>
-  <h4>비교 모델 및 실험 조건</h4>
-  <div class="tw"><table>
-    <thead><tr><th>모델</th><th style="text-align:left">설명</th></tr></thead>
-    <tbody>
-    <tr><td><b style="color:var(--blue)">C (제안)</b></td><td class="l">관측 /20 + BIS10 보상 + E2 + SPI45 상방 벌점</td></tr>
-    <tr><td><b>BIS10 (기준)</b></td><td class="l">BIS 중심 기본 보상, MAP·HR·SPI 관측 /100</td></tr>
-    <tr><td><b style="color:#0f9d8a">A</b></td><td class="l">C와 같은 보상, 관측만 /100</td></tr>
-    <tr><td><b style="color:#c47a00">E123</b></td><td class="l">dev 비교용 보상 변형 모델</td></tr>
-    <tr><td><b style="color:#8795ab">hold_handoff / drugs_off</b></td><td class="l">인계 투여율 유지 / 투약 중단 (비교 기준선)</td></tr>
-    </tbody></table></div>
-  <p class="cap">값은 환자별 평가 seed 3개의 중앙값을 환자 간 중앙값으로 요약했다. 총보상은 정의가 달라 모델 간 비교하지 않았다. 모델 선택에는 dev, 최종 판단에는 test를 사용했다.</p>
-
-  <h4>dev 결과 (16명)</h4>
-  <div class="card"><div id="chart-dev"></div></div>
-  <p style="margin-top:14px">dev에서 C는 A·E123보다 BIS 유지가 낫고 프로포폴을 적게 썼지만(C−A 프로포폴 −13, p&lt;0.001) <b>BIS10을 넘지 못했다</b>(−0.027, p=0.02). SPI 유지율은 BIS10과 같았다(p=0.91). A는 학습 시점에 따라 성능이 크게 흔들려 A와 C의 우열은 확정적이지 않다.</p>
-
-  <h4>test 최종 결과 (14명)</h4>
-  <p>dev 결과를 보고 고른 C(seed 0)와 BIS10(seed 0), 둘 다 700,416 step을 test 14명 × 평가 seed 3개(정책당 42 에피소드)로 비교했다.</p>
-  <div class="tiles">
-    <div class="tile"><b>0.73</b><span>SPI 25–50 유지율 (BIS10 0.72, p=0.14)</span></div>
-    <div class="tile"><b>2.08분</b><span>첫 5분 SPI&gt;50 시간 (BIS10 2.33분, p=0.005)</span></div>
-    <div class="tile"><b>0.75</b><span>BIS 40–60 유지율 (BIS10 0.83, p=0.033)</span></div>
-    <div class="tile"><b>0 / 17</b><span>시작 BIS&lt;40 에피소드 중 미회복 (인계 유지 6건)</span></div>
-  </div>
-  <div class="card"><div id="chart-test"></div></div>
-  <div class="tw"><table>
-    <thead><tr><th>지표 (환자 중앙값)</th><th>인계 유지</th><th>BIS10</th><th>C</th><th>C − BIS10</th><th>p</th></tr></thead>
-    <tbody>
-    <tr><td>BIS 40–60 유지율</td><td>0.38</td><td class="best">0.83</td><td>0.75</td><td>−0.043</td><td>0.033</td></tr>
-    <tr><td>BIS&lt;40 시간 비율</td><td>0.49</td><td class="best">0.09</td><td>0.25</td><td>+0.043</td><td>0.003</td></tr>
-    <tr><td>SPI 25–50 유지율</td><td>0.73</td><td>0.72</td><td>0.73</td><td>+0.023</td><td>0.14</td></tr>
-    <tr><td>첫 5분 SPI&gt;50 (분)</td><td>2.08</td><td>2.33</td><td class="best">2.08</td><td>−0.083</td><td>0.005</td></tr>
-    <tr><td>첫 60초 최저 레미펜타닐</td><td>0.145</td><td>0.025</td><td class="best">0.048</td><td>+0.028</td><td>0.005</td></tr>
-    <tr><td>평균 프로포폴 (µg/kg/min)</td><td>113</td><td class="best">77.7</td><td>81.5</td><td>+8.6</td><td>0.02</td></tr>
-    <tr><td>MAP&lt;65, HR&lt;50 (분)</td><td colspan="5" style="text-align:center;color:var(--muted)">모든 정책 중앙값 0, 유의한 차이 없음</td></tr>
-    </tbody></table></div>
-  <p class="cap">Wilcoxon 부호순위 검정(환자 단위, 양측), 다중 비교 보정 없음. 파란 굵은 글씨는 비교 모델 중 더 나은 값.</p>
-
-  <h4>시작 BIS 그룹별</h4>
-  <div class="tw"><table>
-    <thead><tr><th>시작 BIS</th><th>환자</th><th>BIS 유지 BIS10</th><th>BIS 유지 C</th><th>프로포폴 BIS10</th><th>프로포폴 C</th></tr></thead>
-    <tbody>
-    <tr><td>전체</td><td>14</td><td>0.833</td><td>0.753</td><td>77.7</td><td>81.5</td></tr>
-    <tr><td>&lt; 40</td><td>6</td><td>0.656</td><td>0.533</td><td>76.8</td><td>87.6</td></tr>
-    <tr><td>40–60</td><td>7</td><td>0.926</td><td>0.903</td><td>78.2</td><td>74.4</td></tr>
-    <tr><td>&gt; 60</td><td>1</td><td>0.988</td><td>0.988</td><td>79.0</td><td>75.8</td></tr>
-    </tbody></table></div>
-  <div class="grid">
-    <div class="card"><span class="num">PRO</span><h4>C의 장점</h4><p>인계 직후 레미펜타닐을 더 유지했고(14명 중 10명) 첫 5분 SPI&gt;50 시간이 짧았다.</p></div>
-    <div class="card"><span class="num">CON</span><h4>C의 단점</h4><p>프로포폴을 더 써서 BIS&lt;40 시간이 길었다. 시작 BIS&lt;40 환자 6명 모두에서 BIS 유지율이 낮았다(0.66→0.53, p=0.031).</p></div>
-    <div class="card"><span class="num">SAME</span><h4>같은 점</h4><p>전체 SPI 유지율, MAP·HR 안전 지표, BIS&lt;40 회복 시간(7.1분)은 차이가 없었다.</p></div>
-  </div>
-
-  <h4>입력 반응 시험</h4>
-  <p>정책 궤적에서 입력 하나만 바꿔 투여량 변화를 봤다 (최종 모델, seed 0 / 1 / 2).</p>
-  <div class="tw"><table>
-    <thead><tr><th>모델</th><th>SPI 20→70<br>프로포폴</th><th>SPI 20→70<br>레미펜타닐</th><th>MAP 60→120<br>레미펜타닐</th></tr></thead>
-    <tbody>
-    <tr><td>BIS10</td><td>+3 / +1 / +1</td><td>0.00 / +0.02 / +0.01</td><td>−0.01 / 0.00 / +0.11</td></tr>
-    <tr><td>A</td><td>+2 / +3 / +3</td><td>+0.02 / +0.05 / +0.03</td><td>+0.06 / +0.07 / +0.09</td></tr>
-    <tr><td>E123</td><td>+41 / +3 / +71</td><td>0.00 / +0.27 / −0.02</td><td>+0.16 / +0.26 / +0.29</td></tr>
-    <tr><td class="best">C</td><td class="best">+20 / +24 / +35</td><td class="best">+0.03 / +0.13 / +0.12</td><td class="best">+0.14 / +0.25 / +0.53</td></tr>
-    </tbody></table></div>
-  <div class="callout"><b>관측 스케일 /20은 SPI·MAP을 정책에 전달하는 데 성공했다</b>(C는 세 seed 모두 SPI·MAP이 오르면 레미펜타닐을 올린다). 다만 <b>SPI→프로포폴</b>이라는 잘못된 연결(+20~+35)도 남았다. 시뮬레이터에서 프로포폴은 SPI를 거의 낮추지 못하고(100 증량에 −1.9) BIS만 낮추므로 이 반응은 BIS&lt;40 시간만 늘린다.</div>
-  <h4>안전성 및 의료진 개입</h4>
-  <p>MAP&lt;65 mmHg와 HR&lt;50 bpm 시간은 test 중앙값 0으로 정책 간 차이가 없었다. 시작 BIS&lt;40 에피소드 17개 중 BIS 40 미회복은 C·BIS10 모두 0건이었고, 인계 투여율 유지는 6건이었다.</p>
-</div></section>
+<section class="s" id="results"><div class="wrap"><div class="sh"><div class="rn">Ⅲ</div><div><div class="ey">Evaluation</div><h2>실험 설계 및 결과</h2><p>입자필터 효과 → 환자 모델 검증 → 최종 정책 평가</p></div></div><div class="nlab"><b>01</b><h3>입자필터 관측의 효과</h3></div><p>시험 가상 환자 10명, 잡음 시드 3개, 60분 제어. 시드별 결과를 환자별 중앙값으로 요약한 뒤 환자 간 중앙값으로 집계했다. 10명 모두 MAE가 감소했다.</p><div class="card" id="chart-pf"></div><div class="tw"><table><thead><tr><th>지표</th><th>PPO-noPF</th><th>PPO+PF</th></tr></thead><tbody><tr><td>BIS MAE</td><td>6.84</td><td>3.61</td></tr><tr><td>BIS RMSE</td><td>7.63</td><td>5.03</td></tr><tr><td>BIS 40–60 유지율</td><td>93.2%</td><td>99.2%</td></tr></tbody></table></div><div class="nlab"><b>02</b><h3>환자 시뮬레이션 모델 평가</h3></div><p>BIS A2 후향 재생은 VitalDB 5례, 17,824시점에서 통합 MAE 6.41점, RMSE 9.09점이었다. 공동 잔차 적용 후 경험적 허용 범위에 든 변동 지표는 4/31 → 29/31로 증가했다.</p><div class="tw"><table><thead><tr><th>혈역학 모델</th><th>MAP MAE 중앙값 (mmHg)</th><th>HR MAE 중앙값 (bpm)</th></tr></thead><tbody><tr><td>AReS 기본</td><td>23.86</td><td>13.49</td></tr><tr><td>Bq</td><td>10.97</td><td>6.19</td></tr><tr><td>실측 중앙값 고정</td><td>9.94</td><td>5.83</td></tr></tbody></table></div><figure><img src="assets/report-component.png" alt="그림 3. BIS 후향 재생(증례 46) 및 MAP·HR Bq 비교(증례 4277)" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 3. BIS 후향 재생(증례 46) 및 MAP·HR Bq 비교(증례 4277)</figcaption></figure><h4>PPGA 예측 및 SPI 추정</h4><div class="tw"><table><thead><tr><th>지표</th><th>PPGA (VitalDB)</th><th>SPI (강북삼성병원)</th></tr></thead><tbody><tr><td>평가 사례 수</td><td>478</td><td>62</td></tr><tr><td>유효 관측 수</td><td>199,101</td><td>43,757</td></tr><tr><td>MAE</td><td>9.961</td><td>15.837</td></tr><tr><td>RMSE</td><td>12.556</td><td>18.048</td></tr><tr><td>Pearson r</td><td>0.263</td><td>0.454</td></tr><tr><td>R²</td><td>—</td><td>−1.019</td></tr><tr><td>Bias</td><td>—</td><td>−2.240</td></tr><tr><td>ΔSPI MAE</td><td>—</td><td>2.247</td></tr></tbody></table></div><p>PPGA MAE는 학습 평균·중앙값 기준선보다 각각 8.00%·5.74% 감소했다. SPI 연속 고정 정규화는 적응형 대비 MAE 9.94% 감소(39/62례 개선, 95% CI 0.785–2.814점). R² 음수 및 제한적 상관은 추정의 한계를 보여준다. 동일 62례로 정규화를 선택하고 평가했다.</p><div class="nlab"><b>03</b><h3>최종 시험의 다중 지표 제어</h3></div><p>동일 시험 14례, 평가 시드 3개, 정책당 42회, 각 257개 관측점. 아래 유지율은 에피소드 평균이다.</p><div class="card"><div class="sbar" style="color:var(--ink)"><strong>정책 성능 비교</strong><span style="color:var(--muted)">표 8 · 에피소드 평균</span></div><div id="chart-switch" class="switcher" role="group" aria-label="평가 지표 선택"><button type="button" data-view="range" aria-pressed="true">범위 유지율</button><button type="button" data-view="error" aria-pressed="false">제어 오차</button><button type="button" data-view="risk" aria-pressed="false">범위 이탈</button></div><div id="chart-test"></div><p id="chart-note" class="cap" aria-live="polite"></p></div><div class="tw"><table><thead><tr><th>지표</th><th>목표 범위</th><th>C-s0 유지율</th><th>BIS10-s0 유지율</th><th>C-s0 오차</th><th>BIS10-s0 오차</th></tr></thead><tbody><tr><td>BIS</td><td>40–60</td><td>70.63%</td><td>77.80%</td><td>7.47</td><td>6.46</td></tr><tr><td>MAP</td><td>65–100 mmHg</td><td>71.42%</td><td>67.72%</td><td>3.19</td><td>5.17</td></tr><tr><td>HR</td><td>50–100 bpm</td><td>94.74%</td><td>94.23%</td><td>0.51</td><td>0.48</td></tr><tr><td>SPI</td><td>25–50</td><td>63.34%</td><td>62.19%</td><td>1.86</td><td>2.06</td></tr></tbody></table></div><p class="cap">BIS 오차는 목표 50 기준 MAE. MAP·HR·SPI는 목표 범위 밖에서 가까운 경계까지 거리의 전체 시점 평균.</p><div class="grid"><div class="card"><span class="num">MAP +3.70%p</span><h4>상한 초과 감소</h4><p>32.02% → 27.86%. 다만 하한 이탈은 0.26% → 0.72%로 증가했다.</p></div><div class="card"><span class="num">BIS −7.17%p</span><h4>최면 지표 유지율 감소</h4><p>BIS 40 미만 19.48% → 28.57%. MAE 1.01점 증가.</p></div><div class="card"><span class="num">ALL +1.17%p</span><h4>동시 범위 유지율</h4><p>35.51% → 36.68%. HR과 SPI 유지율은 각각 +0.51%p, +1.15%p.</p></div></div><h4>환자 단위 짝비교와 보조 기준선</h4><div class="tw"><table><thead><tr><th>지표</th><th>C-s0</th><th>BIS10-s0</th></tr></thead><tbody><tr><td>BIS 유지율 중앙값 [IQR]</td><td>75.3% [56.6–94.1]</td><td>83.3% [69.0–93.8]</td></tr><tr><td>첫 60초 최저 레미펜타닐 중앙값 (µg/kg/min)</td><td>0.0484</td><td>0.0251</td></tr><tr><td>첫 5분 SPI > 50 시간 (분)</td><td>2.08</td><td>2.33</td></tr></tbody></table></div><p>환자별 BIS 유지율 짝차이 중앙값 −4.28%p (Wilcoxon p=0.033, 탐색적·다중 비교 미보정). 인계 투여율 고정과 두 약물 중단의 BIS 유지율은 각각 43.42%, 19.60%였다.</p><div class="callout"><b>해석</b> · C-s0는 MAP 상한 초과를 줄였지만 BIS 성능은 감소했다. 하나의 정책이 모든 지표에서 우월하다고 결론 내릴 수 없다.</div></div></section>
 
 <style>
 .stage{background:var(--navy);color:#e8eefc;border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(11,23,48,.25)}
@@ -356,9 +201,10 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
 @media(max-width:720px){.vitals{grid-template-columns:repeat(2,1fr)}.pumps{grid-template-columns:1fr}}
 </style>
 <section class="s alt" id="replay"><div class="wrap">
-  <div class="sh"><div class="rn">Ⅳ</div><div><div class="ey">Replay</div><h2>투여 리플레이</h2><p>시뮬레이션 환자에서 에이전트가 약물을 조절하는 43분을 되감아 봅니다.</p></div></div>
+  <div class="sh"><div class="rn">Ⅳ</div><div><div class="ey">Replay</div><h2>투여 리플레이</h2><p>기존 사이트에 포함된 단일 환자 예시를 재생합니다. 최종 집계 결과와는 별개입니다.</p></div></div>
+  <div class="callout"><b>리플레이 데이터 안내</b> · 기존 ZIP의 궤적을 그대로 사용했습니다. 최종 보고서의 체크포인트에서 생성된 궤적인지는 확인되지 않았습니다. 최종 시험 결과는 위의 비교 그래프를 참고하세요.</div>
   <div class="stage">
-    <div class="sbar"><b>SIMULATION REPLAY</b><span id="repLabel">test 환자 447 · 모델 C (학습 seed 0) · 평가 seed 0</span></div>
+    <div class="sbar"><b>LEGACY SIMULATION REPLAY</b><span id="repLabel">기존 예시 · 증례 447 · C / 학습·평가 시드 0</span></div>
     <div class="vitals">
       <div class="vt"><div class="n">BIS · 목표 40–60</div><div class="v" id="vBis">–</div><div class="s" id="sBis"></div></div>
       <div class="vt"><div class="n">SPI · 목표 25–50</div><div class="v" id="vSpi">–</div><div class="s" id="sSpi"></div></div>
@@ -378,31 +224,10 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
       <span class="spd" role="group" aria-label="재생 속도"><button data-s="1" aria-pressed="false">느리게</button><button data-s="2" aria-pressed="true">보통</button><button data-s="5" aria-pressed="false">빠르게</button></span>
     </div>
   </div>
-  <p class="cap" style="margin-top:12px">그래프를 드래그하거나 막대를 움직여 원하는 시점으로 이동할 수 있습니다. 파란 영역은 목표 범위입니다. 임시로 단일 모델(C, seed 0)과 환자 1명만 담았으며, 최종 모델이 확정되면 교체합니다.</p>
+  <p class="cap" style="margin-top:12px">그래프를 드래그하거나 막대를 움직여 원하는 시점으로 이동할 수 있습니다. 파란 영역은 목표 범위입니다. 기존 예시의 단일 궤적이며, 실제 환자에 대한 투약 지시가 아닙니다. 시간은 PPO 제어 시작 이후 경과 시간입니다.</p>
 </div></section>
 
-<section class="s" id="conclusion"><div class="wrap">
-  <div class="sh"><div class="rn">Ⅴ</div><div><div class="ey">Conclusion</div><h2>결론</h2><p>종합, 한계, 다음 과제</p></div></div>
-  <div class="grid">
-    <div class="card"><span class="num">01</span><h4>다중 신호 환경 구축</h4><p>BIS·MAP·HR·SPI 시뮬레이터를 만들고 PPGA 예측 + HR 기반 HBI + 환자별 고정 정규화로 SPI 추정 오차를 줄였다(MAE 15.84, r=0.454).</p></div>
-    <div class="card"><span class="num">02</span><h4>정책 학습·검증</h4><p>C는 SPI·MAP에 반응하는 정책을 학습해 인계 직후 진통 유지는 개선했으나 BIS 유지에서는 BIS10을 넘지 못했다.</p></div>
-    <div class="card"><span class="num">03</span><h4>핵심 시사점</h4><p>SPI 벌점·관측 확대만으로는 SPI 유지율이 오르지 않았고 프로포폴 과투여가 따랐다. 진통은 레미펜타닐로 조절된다는 구조를 정책에 알려 줄 설계가 필요하다.</p></div>
-  </div>
-  <div class="nlab"><b>LIMIT</b><h3>한계</h3></div>
-  <div class="card"><ul class="pl">
-    <li>SPI 추정은 R²가 음수이고, 정규화 선정과 성능 평가가 같은 62명에서 이루어져 독립 환자 검증이 필요하다.</li>
-    <li>seed 간 편차가 크다(C의 dev BIS 유지율 0.66–0.87). 결론을 굳히려면 seed 5개 이상이 필요하다.</li>
-    <li>test는 한 모델 쌍(seed 0)만 평가했고 검정은 다중 비교 보정을 하지 않았다.</li>
-    <li>고정 학습률 PPO는 평탄 구간에서 성능이 오르내려 학습 중단 시점에 결과가 달라질 수 있다.</li>
-  </ul></div>
-  <div class="nlab"><b>NEXT</b><h3>향후 과제</h3></div>
-  <div class="card"><ul class="pl">
-    <li><b>모델 선택 규칙</b>: 체크포인트 선택 기준을 미리 정하고 최종 판단은 test로 한다.</li>
-    <li><b>학습 안정화</b>: 학습률 선형 감쇠 또는 <code>target_kl</code>.</li>
-    <li><b>SPI→프로포폴 억제</b>: 레미펜타닐 효과처 농도를 관측에 추가, BIS&lt;40 벌점 강화, 학습량 확대.</li>
-    <li><b>SPI 추정 개선</b>: 독립 환자 데이터로 추가 검증, 급변 구간 재현 향상.</li>
-  </ul></div>
-</div></section>
+<section class="s" id="conclusion"><div class="wrap"><div class="sh"><div class="rn">Ⅴ</div><div><div class="ey">Conclusion</div><h2>결론 및 한계</h2><p>가상 환경의 구현 가능성과 성능 상충 관계</p></div></div><div class="grid"><div class="card"><span class="num">STAGE 01</span><h4>PF 관측의 효과</h4><p>10명의 시험 가상 환자에서 BIS 추적 오차 감소.</p></div><div class="card"><span class="num">STAGE 02</span><h4>폐루프 구현</h4><p>BIS·SPI·MAP·HR과 환자별 반응을 통합해 두 약물 투여율을 제어했다.</p></div><div class="card"><span class="num">TRADE-OFF</span><h4>대표 구성 C-s0</h4><p>MAP 상한 초과는 감소했으나 MAP 하한 이탈과 BIS 추적 오차는 증가했다.</p></div></div><div class="nlab"><b>LIMIT</b><h3>해석 범위</h3></div><div class="card"><ul class="pl"><li>후향적 VitalDB 환자 개인화, 시험 14례, 학습 시드 0의 특정 체크포인트 비교다. C 구성의 개발 성적은 학습 시드에 따라 달랐다.</li><li>관측 변환과 두 가산 보상을 함께 변경해 개별 효과를 분리하기 어렵다.</li><li>실측 SPI 62례는 방식 선택과 평가에 함께 사용했고 단기 변동 재현이 제한적이다.</li><li>PPGA 개발 사례와 ART 정책 시험 사례의 중복 여부는 미확인이다.</li><li>실제 환자에 대한 임상적 안전성 또는 유효성을 입증한 결과가 아니다.</li></ul></div><div class="nlab"><b>NEXT</b><h3>향후 연구</h3></div><div class="card"><ul class="pl"><li>독립 환자군의 SPI 및 새로운 정책 시험군으로 재평가.</li><li>학습 시드를 늘려 성능 분산 확인.</li><li>실제 수술 기록 검증과 의료진 제어권 전환 절차 설계.</li><li>근이완제 이력이 확보되면 로쿠로늄·TOF 축 확장 검토.</li></ul></div></div></section>
 
 <section class="s alt" id="refs"><div class="wrap">
   <div class="sh"><div class="rn">Ⅵ</div><div><div class="ey">References</div><h2>참고문헌</h2></div></div>
@@ -413,7 +238,7 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
   <div class="sh"><div class="rn">A</div><div><div class="ey">Appendix</div><h2>SPI 정규화 방식의 개선 및 선정 근거</h2></div></div>
 
   <div class="nlab"><b>01</b><h3>기존 정규화의 한계</h3></div>
-  <p>초기 모델은 pyvital의 SPI 알고리즘(누적 히스토그램 + 정규분포 CDF)을 썼다. 약물 조건마다 히스토그램이 따로 갱신되면 PPGA 절대 크기가 달라도 비슷한 백분위로 바뀌고, CDF가 포화되면 민감도가 사라진다. 같은 환자에서 <b>주입 유지 / 주입 중단</b>을 비교했다.</p>
+  <p>초기 모델은 적응형 히스토그램 및 정규분포 CDF를 사용했다. 약물 조건마다 히스토그램이 따로 갱신되면 PPGA 절대 크기가 달라도 비슷한 백분위로 바뀌고, CDF가 포화되면 민감도가 사라진다. 같은 환자에서 <b>주입 유지 / 주입 중단</b>을 비교했다.</p>
   <div class="tw"><table>
     <thead><tr><th>항목</th><th>주입 유지</th><th>주입 중단</th></tr></thead>
     <tbody>
@@ -421,17 +246,14 @@ ul.pl{margin:0;padding-left:20px}ul.pl li{margin-bottom:6px}
     <tr><td>정규화 PPGA</td><td>54.295</td><td class="best">54.651</td></tr><tr><td>정규화 HBI</td><td>41.892</td><td>32.820</td></tr><tr><td>SPI</td><td>49.495</td><td>51.966</td></tr>
     </tbody></table></div>
   <p>주입 중단 시 PPGA는 약 23.8% 줄었지만 CDF 항은 30으로 포화되고 정규화 PPGA는 오히려 소폭 <b>증가</b>했다. 기존 방식은 약물 효과를 약화하거나 방향을 뒤집을 수 있다.</p>
-  <figure><img src="assets/fig3.png" alt="기존 SPI 정규화 과정 비교(Case 3732)" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-1. 약물 주입 조건에 따른 기존 정규화 단계별 비교 (Case 3732)</figcaption></figure>
+
 
   <div class="nlab"><b>02</b><h3>고정 히스토그램 정규화</h3></div>
   <p>주입 유지 조건의 초기 300초 PPGA 분포를 고정해 두 조건에 같은 기준을 적용했다. 세 사례의 두 조건 간 평균 SPI 차이가 <b>10.9 → 30.8</b>로 커졌다.</p>
   <div class="tw"><table>
     <thead><tr><th>Case</th><th>Adaptive Histogram</th><th>Fixed Histogram</th></tr></thead>
     <tbody><tr><td>4050</td><td>8.198</td><td>42.086</td></tr><tr><td>345</td><td>6.346</td><td>10.567</td></tr><tr><td>4913</td><td>18.185</td><td>39.630</td></tr><tr><td><b>평균</b></td><td>10.910</td><td class="best">30.761</td></tr></tbody></table></div>
-  <div class="grid">
-    <figure style="margin:0"><img src="assets/fig1.png" alt="정규화 방식별 평균 SPI 차이" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-2a. 약물 조건 간 평균 SPI 차이</figcaption></figure>
-    <figure style="margin:0"><img src="assets/fig2.png" alt="사례별 SPI 비교" data-zoom loading="lazy"><span class="zb">⤢ 크게 보기</span><figcaption>그림 A-2b. 사례별 SPI (왼쪽 기존, 오른쪽 고정)</figcaption></figure>
-  </div>
+
   <p>다만 PPGA가 초기 기준 분포를 벗어나면 극단값으로 포화되고, SPI 차이 증가가 곧 예측 정확도 향상을 뜻하지는 않는다.</p>
 
   <div class="nlab"><b>03</b><h3>연속 함수 기반 고정 정규화 · 선정</h3></div>
@@ -489,19 +311,14 @@ function barPanels(host,panels,series,fmt){
     const w=document.createElement('div');w.innerHTML=`<div style="font-weight:800;font-size:14.5px">${p.t}</div><div style="font-size:12.5px;color:#5b6678;margin-bottom:2px">${p.d}</div>`;w.appendChild(svg);g.appendChild(w);
   });
 }
-const f2=v=>v>=10?v.toFixed(1):v.toFixed(2);
-barPanels(document.getElementById('chart-dev'),[
-  {t:'BIS 40–60 유지율',d:'높을수록 좋음',v:[.55,.79,.59,.69,.72],max:1},
-  {t:'BIS<40 시간 비율',d:'낮을수록 좋음',v:[.45,.21,.41,.31,.28],max:1},
-  {t:'SPI 25–50 유지율',d:'높을수록 좋음',v:[.73,.75,.79,.72,.74],max:1},
-  {t:'평균 프로포폴',d:'µg/kg/min',v:[123,82.7,90.6,101,86.5],max:150}
-],[{n:'인계 유지',s:'hold',c:'#c3cbd9'},{n:'BIS10 (기준)',s:'BIS10',c:'#0b1730'},{n:'E123',s:'E123',c:'#f2b441'},{n:'A',s:'A',c:'#29b5a3'},{n:'C (제안)',s:'C',c:BLUE}],f2);
-barPanels(document.getElementById('chart-test'),[
-  {t:'BIS 40–60 유지율',d:'높을수록 좋음',v:[.379,.833,.753],max:1},
-  {t:'BIS<40 시간 비율',d:'낮을수록 좋음',v:[.488,.093,.247],max:1},
-  {t:'SPI 25–50 유지율',d:'높을수록 좋음',v:[.726,.722,.726],max:1},
-  {t:'첫 5분 SPI>50 (분)',d:'낮을수록 좋음',v:[2.08,2.33,2.08],max:3.5}
-],[{n:'인계 유지',s:'hold',c:'#c3cbd9'},{n:'BIS10 (기준)',s:'BIS10',c:'#0b1730'},{n:'C (제안)',s:'C',c:BLUE}],v=>v.toFixed(2));
+const series=[{n:'C-s0',s:'C-s0',c:BLUE},{n:'BIS10-s0',s:'BIS10-s0',c:'#0b1730'}];
+barPanels(document.getElementById('chart-pf'),[
+{t:'BIS MAE',d:'낮을수록 좋음',v:[6.84,3.61],max:8},
+{t:'BIS RMSE',d:'낮을수록 좋음',v:[7.63,5.03],max:9}
+],[{n:'PPO-noPF',s:'noPF',c:'#0b1730'},{n:'PPO+PF',s:'+PF',c:BLUE}],v=>v.toFixed(2));
+const views={range:{fmt:v=>v.toFixed(2)+'%',note:'범위 유지율: 정책당 42회 에피소드 평균. 높을수록 목표 범위 내 관측이 많습니다.',data:[['BIS 40–60',70.63,77.80,100],['MAP 65–100',71.42,67.72,100],['HR 50–100',94.74,94.23,100],['SPI 25–50',63.34,62.19,100],['네 지표 동시 유지',36.68,35.51,100]]},error:{fmt:v=>v.toFixed(2),note:'BIS는 50 기준 MAE, 다른 지표는 평균 범위 이탈 거리. 지표마다 단위와 축이 다릅니다.',data:[['BIS (점)',7.47,6.46,10],['MAP (mmHg)',3.19,5.17,6],['HR (bpm)',.51,.48,1],['SPI (점)',1.86,2.06,3]]},risk:{fmt:v=>v.toFixed(2)+'%',note:'C-s0의 MAP 상한 초과는 감소했지만 MAP 하한 이탈과 BIS 40 미만은 증가했습니다.',data:[['MAP > 100',27.86,32.02,100],['MAP < 65',.72,.26,100],['BIS < 40',28.57,19.48,100]]}};
+function showView(key){const v=views[key],host=document.getElementById('chart-test');host.replaceChildren();barPanels(host,v.data.map(([t,a,b,max])=>({t,d:key==='range'?'높을수록 좋음':'낮을수록 좋음',v:[a,b],max})),series,v.fmt);document.getElementById('chart-note').textContent=v.note;document.querySelectorAll('#chart-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));}
+document.querySelectorAll('#chart-switch button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));showView('range');
 
 /* replay */
 (function(){
@@ -543,10 +360,10 @@ barPanels(document.getElementById('chart-test'),[
     $('vBis').textContent=b.toFixed(1);$('vSpi').textContent=s.toFixed(0);$('vMap').textContent=mp.toFixed(0);$('vHr').textContent=h.toFixed(0);
     stat(b,40,60,'목표보다 낮음','목표 범위','목표보다 높음','sBis');
     stat(s,25,50,'목표보다 낮음','목표 범위','자극 반응 큼','sSpi');
-    stat(mp,65,100,'저혈압','목표 범위','목표보다 높음','sMap');
-    stat(h,50,100,'서맥 경계','목표 범위','빠름','sHr');
+    stat(mp,65,100,'실험 하한 미만','목표 범위','목표보다 높음','sMap');
+    stat(h,50,100,'실험 하한 미만','목표 범위','빠름','sHr');
     $('pPropV').textContent=RP.prop[i].toFixed(0)+' µg/kg/min';$('pPropB').style.width=(RP.prop[i]/200*100)+'%';
-    $('pRemiV').textContent=RP.remi[i].toFixed(2)+' µg/kg/min';$('pRemiB').style.width=Math.min(100,RP.remi[i]/0.6*100)+'%';
+    $('pRemiV').textContent=RP.remi[i].toFixed(2)+' µg/kg/min';$('pRemiB').style.width=Math.min(100,RP.remi[i]/1.0*100)+'%';
     const n=i+1,ib=RP.bis.slice(0,n).filter(v=>v>=40&&v<=60).length/n,is=RP.spi.slice(0,n).filter(v=>v>=25&&v<=50).length/n;
     $('live').innerHTML=`지금까지 BIS 40–60 유지 <b style="color:#fff">${(ib*100).toFixed(0)}%</b> · SPI 25–50 유지 <b style="color:#fff">${(is*100).toFixed(0)}%</b>`;
     $('scrub').value=i;$('tm').textContent=mmss(RP.t[i])+' / '+mmss(tmax);
@@ -561,8 +378,6 @@ barPanels(document.getElementById('chart-test'),[
   let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);seek(e)});svg.addEventListener('pointermove',e=>{if(drag)seek(e)});svg.addEventListener('pointerup',()=>drag=false);
   document.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key===' '&&document.querySelector('#replay').getBoundingClientRect().top<innerHeight*.6&&document.querySelector('#replay').getBoundingClientRect().bottom>200){e.preventDefault();setPlay(!playing)}});
   render();
-  const noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!noMotion)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;setTimeout(()=>setPlay(true),400);o.disconnect()}},{threshold:.45}).observe($('rp'));
 })();
 
 /* lightbox */
@@ -602,9 +417,14 @@ const REFS=[
 ["Hung SC, Hsu WT, Fu CL, et al.","Does surgical plethysmographic index-guided analgesia affect opioid requirement and extubation time? A systematic review and meta-analysis.","J Anesth 2022;36(5):612–622","10.1007/s00540-022-03094-z"],
 ["Oh SK, Won YJ, Lim BG.","Surgical pleth index monitoring in perioperative pain management: usefulness and limitations.","Korean J Anesthesiol 2024;77(1):31–45","10.4097/kja.23158"],
 ["Lee HC, Ryu HG, Chung EJ, et al.","Prediction of bispectral index during target-controlled infusion of propofol and remifentanil: a deep learning approach.","Anesthesiology 2018;128(3):492–501","10.1097/ALN.0000000000001892"],
-["Hureau M, Caillau E, Labreuche J, et al.","Clinical efficacy and safety of automatic remifentanil administration based on Analgesia Nociception Index monitoring during burn surgery under propofol anesthesia: a randomized controlled clinical trial.","PLoS One 2025;20(5):e0322384","10.1371/journal.pone.0322384"]
+["Hureau M, Caillau E, Labreuche J, et al.","Clinical efficacy and safety of automatic remifentanil administration based on Analgesia Nociception Index monitoring during burn surgery under propofol anesthesia: a randomized controlled clinical trial.","PLoS One 2025;20(5):e0322384","10.1371/journal.pone.0322384"],
+["Cawley GC, Talbot NLC.","On over-fitting in model selection and subsequent selection bias in performance evaluation.","J Mach Learn Res. 2010;11:2079–2107","https://jmlr.org/papers/v11/cawley10a.html"],
+["Eleveld DJ, Proost JH, Vereecke H, et al.","An allometric model of remifentanil pharmacokinetics and pharmacodynamics.","Anesthesiology. 2017;126(6):1005–1018","10.1097/ALN.0000000000001634"],
+["Bouillon TW, Bruhn J, Radulescu L, et al.","Pharmacodynamic interaction between propofol and remifentanil regarding hypnosis, tolerance of laryngoscopy, bispectral index, and electroencephalographic approximate entropy.","Anesthesiology. 2004;100(6):1353–1372","10.1097/00000542-200406000-00006"],
+["Schulman J, Wolski F, Dhariwal P, et al.","Proximal policy optimization algorithms.","arXiv:1707.06347, 2017","10.48550/arXiv.1707.06347"],
+["김지민, 박호연, 신민지, 윤건영, 심재금, 김재광.","의료 시계열 데이터의 환자 맞춤형 처리와 강화학습의 연결: Particle Filter 기반 환자 특성 추정을 이용한 마취 심도 제어 방법.","한국방송·미디어공학회 추계학술대회 대학생 논문. 2026",""]
 ];
-document.getElementById('reflist').innerHTML=REFS.map(r=>`<li style="margin-bottom:8px">${r[0]} “${r[1]}” <i>${r[2]}</i>. <a href="https://doi.org/${r[3]}" target="_blank" rel="noopener">doi:${r[3]}</a></li>`).join('');
+document.getElementById('reflist').innerHTML=REFS.map(r=>`<li style="margin-bottom:8px">${r[0]} “${r[1]}” <i>${r[2]}</i>. ${r[3]?`<a href="${r[3].startsWith('https://')?r[3]:'https://doi.org/'+r[3]}" target="_blank" rel="noopener">${r[3].startsWith('https://')?'논문 링크':'doi:'+r[3]}</a>`:''}</li>`).join('');
 
 /* nav highlight */
 const links=[...document.querySelectorAll('header.nav a.l')];
