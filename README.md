@@ -137,7 +137,7 @@ C-s0는 MAP 범위 유지율을 개선했으나 BIS 범위 유지율은 감소�
 | 윤건영 | 의예과 |
 | 김지민 | 의예과 |
 
-**Faculty Advisor** — 심재금 교수
+**Faculty Advisor** — 심재금 교수님 김재광 교수님
 
 ## Limitations
 
